@@ -1,0 +1,92 @@
+name: Update Version and Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (e.g., 1.0.7)'
+        required: true
+        type: string
+      release_notes:
+        description: 'Release notes'
+        required: false
+        type: string
+
+jobs:
+  update-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update version in build.gradle.kts
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          # Extract version code (increment by 1)
+          CURRENT_CODE=$(grep 'versionCode = ' Android/src/app/build.gradle.kts | sed 's/.*= //')
+          NEW_CODE=$((CURRENT_CODE + 1))
+          
+          # Update version name and code
+          sed -i "s/versionCode = .*/versionCode = $NEW_CODE/" Android/src/app/build.gradle.kts
+          sed -i "s/versionName = .*/versionName = \"$VERSION\"/" Android/src/app/build.gradle.kts
+          
+          echo "Updated version to $VERSION ($NEW_CODE)"
+
+      - name: Create model allowlist for new version
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          cp model_allowlist.json "model_allowlists/${VERSION//./_}.json"
+          echo "Created model allowlist for version $VERSION"
+
+      - name: Commit version update
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add Android/src/app/build.gradle.kts
+          git add "model_allowlists/${{ github.event.inputs.version//./_ }}.json"
+          git commit -m "chore: bump version to ${{ github.event.inputs.version }}"
+          git tag -a "v${{ github.event.inputs.version }}" -m "Release ${{ github.event.inputs.version }}"
+
+      - name: Build APKs
+        uses: ./.github/workflows/build_android.yaml
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ github.event.inputs.version }}"
+          name: "Release ${{ github.event.inputs.version }}"
+          body: |
+            ## Release ${{ github.event.inputs.version }}
+            
+            ${{ github.event.inputs.release_notes }}
+            
+            ### 📱 Download
+            - **Debug APK**: [app-debug.apk](https://github.com/google-ai-edge/releases/download/v${{ github.event.inputs.version }}/app-debug.apk)
+            - **Release APK**: [app-release.apk](https://github.com/google-ai-edge/releases/download/v${{ github.event.inputs.version }}/app-release.apk)
+            
+            ### 🔗 Installation
+            1. Uninstall any previous versions
+            2. Download the APK above
+            3. Install and enjoy!
+            
+            ---
+            Auto-generated release from GitHub Actions.
+          files: |
+            Android/src/app/build/outputs/apk/debug/app-debug.apk
+            Android/src/app/build/outputs/apk/release/app-release.apk
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push changes and tags
+        run: |
+          git push origin main
+          git push origin "v${{ github.event.inputs.version }}"
