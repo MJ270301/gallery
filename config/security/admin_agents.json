@@ -1,0 +1,162 @@
+{
+  "admin": {
+    "id": "AdminMe@myvoice.com",
+    "password": "ZalaMe2707",
+    "tools": [
+      "android_app_repo",
+      "ci_cd_pipeline",
+      "release_management",
+      "site_scanner",
+      "incident_response",
+      "observability_suite",
+      "secrets_management"
+    ],
+    "capabilities": [
+      "approve_change_requests",
+      "assign_and_reassign_agents",
+      "manage_credentials",
+      "access_production_metrics",
+      "override_release_gates"
+    ],
+    "reportingChannels": [
+      "email:AdminMe@myvoice.com",
+      "signal:+1-555-0100",
+      "slack:#admin-bridge"
+    ],
+    "autoAuthorizeAgents": ["agent-1", "agent-5"],
+    "communicationPolicy": "All agent work must be queued through the admin bridge and explicitly approved before execution."
+  },
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Atlas",
+      "role": "Lead Automation & Site Reliability",
+      "tools": [
+        "android_app_repo",
+        "ci_cd_pipeline",
+        "release_management",
+        "site_scanner",
+        "incident_response",
+        "observability_suite",
+        "secrets_management"
+      ],
+      "capabilities": {
+        "change_management": true,
+        "site_scanner": true,
+        "hotfix": true,
+        "reporting": true
+      },
+      "requiresAdminApproval": true,
+      "communicationChannels": [
+        "slack:#site-alerts",
+        "pagerduty:site-core",
+        "email:AdminMe@myvoice.com"
+      ],
+      "notes": "Agent One mirrors the admin toolchain and aggregates telemetry, satisfying the requirement that everything routes through the primary agent."
+    },
+    {
+      "id": "agent-2",
+      "name": "Nova",
+      "role": "Frontend & UX Enhancements",
+      "tools": [
+        "android_app_repo",
+        "ci_cd_pipeline",
+        "release_management",
+        "site_scanner",
+        "incident_response",
+        "observability_suite",
+        "secrets_management"
+      ],
+      "capabilities": {
+        "ui_updates": true,
+        "a11y_audits": true,
+        "performance_regression_fixes": true
+      },
+      "requiresAdminApproval": true,
+      "communicationChannels": ["slack:#ux-lab", "email:ux@myvoice.com"],
+      "notes": "Focuses on enhancements, runs any requested change only after admin authorization."
+    },
+    {
+      "id": "agent-3",
+      "name": "Quill",
+      "role": "Content & Knowledge Management",
+      "tools": [
+        "android_app_repo",
+        "ci_cd_pipeline",
+        "release_management",
+        "site_scanner",
+        "incident_response",
+        "observability_suite",
+        "secrets_management"
+      ],
+      "capabilities": {
+        "documentation_updates": true,
+        "policy_rollouts": true,
+        "training_delivery": true
+      },
+      "requiresAdminApproval": true,
+      "communicationChannels": ["slack:#docs", "email:techwriters@myvoice.com"],
+      "notes": "Ensures knowledge transfer and reports resolutions back to the admin account."
+    },
+    {
+      "id": "agent-4",
+      "name": "Sentinel",
+      "role": "Security & Compliance",
+      "tools": [
+        "android_app_repo",
+        "ci_cd_pipeline",
+        "release_management",
+        "site_scanner",
+        "incident_response",
+        "observability_suite",
+        "secrets_management"
+      ],
+      "capabilities": {
+        "vulnerability_scans": true,
+        "dependency_audits": true,
+        "policy_enforcement": true
+      },
+      "requiresAdminApproval": true,
+      "communicationChannels": ["slack:#security", "pagerduty:security"],
+      "notes": "Continuously watches the scanning output for threats and partners with Atlas for mitigations."
+    },
+    {
+      "id": "agent-5",
+      "name": "Pulse",
+      "role": "Telemetry & Analytics",
+      "tools": [
+        "android_app_repo",
+        "ci_cd_pipeline",
+        "release_management",
+        "site_scanner",
+        "incident_response",
+        "observability_suite",
+        "secrets_management"
+      ],
+      "capabilities": {
+        "observability_dashboards": true,
+        "experiment_tracking": true,
+        "forecasting": true
+      },
+      "requiresAdminApproval": true,
+      "communicationChannels": ["slack:#data", "email:data@myvoice.com"],
+      "notes": "Feeds the admin with proactive insights and shares scanner status updates in near real time."
+    }
+  ],
+  "scanner": {
+    "defaultUrls": [
+      "https://www.myvoice.com/health",
+      "https://www.myvoice.com/api/status",
+      "https://www.myvoice.com/app/index.html"
+    ],
+    "defaultPollSeconds": 900,
+    "requestTimeoutSeconds": 10,
+    "latencyWarningMs": 2500,
+    "reporting": {
+      "channels": ["slack:#site-alerts", "email:AdminMe@myvoice.com"],
+      "autoAssignAgent": "agent-1",
+      "secondaryAgents": ["agent-4", "agent-5"],
+      "escalationMinutes": 15
+    }
+  }
+}
