@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Models Gallery - Google AI Edge Gallery</title>
+    <meta name="description" content="Explore our curated collection of 50+ AI models for on-device inference. Find models for text, vision, audio, and more.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .models-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .models-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .models-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .filter-section {
+            padding: 40px 0;
+            background: var(--background-secondary);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .models-grid {
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .model-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .model-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .model-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .model-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .model-author {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .model-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .model-tag {
+            padding: 4px 8px;
+            background: var(--background-secondary);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .model-body {
+            padding: 1.5rem;
+        }
+        
+        .model-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .model-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .model-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-model {
+            flex: 1;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .btn-download {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-download:hover {
+            background: #1557b0;
+        }
+        
+        .btn-details {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-details:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .model-category {
+            padding: 80px 0;
+            background: var(--background-secondary);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .category-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .category-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: auto;
+            }
+            
+            .models-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link active">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="models-hero">
+            <div class="container">
+                <h1>AI Models Gallery</h1>
+                <p>Explore our curated collection of cutting-edge AI models optimized for on-device inference. Find the perfect model for your needs.</p>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="container">
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-category="all">All Models</button>
+                        <button class="filter-btn" data-category="text">Text</button>
+                        <button class="filter-btn" data-category="vision">Vision</button>
+                        <button class="filter-btn" data-category="audio">Audio</button>
+                        <button class="filter-btn" data-category="multimodal">Multimodal</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search models..." id="modelSearch">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="models-section">
+            <div class="container">
+                <div class="models-grid" id="modelsGrid">
+                    <!-- Model cards will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+
+        <section class="model-category">
+            <div class="container">
+                <h2 class="section-title">Browse by Category</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <div class="category-icon">💬</div>
+                        <h3 class="category-title">Text Models</h3>
+                        <p class="category-count">15+ models</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">👁️</div>
+                        <h3 class="category-title">Vision Models</h3>
+                        <p class="category-count">12+ models</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🎵</div>
+                        <h3 class="category-title">Audio Models</h3>
+                        <p class="category-count">8+ models</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🌐</div>
+                        <h3 class="category-title">Multimodal</h3>
+                        <p class="category-count">10+ models</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Can't Find Your Model?</h2>
+                    <p>Bring your own LiteRT models and test them with our app. Full support for custom model integration.</p>
+                    <a href="docs.html#custom-models" class="btn btn-primary btn-large">Learn About Custom Models</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Model data
+        const models = [
+            {
+                id: 1,
+                title: "Gemma 2B",
+                author: "Google",
+                category: "text",
+                tags: ["LLM", "Chat", "Text Generation"],
+                description: "A lightweight 2B parameter language model optimized for on-device inference. Perfect for chat and text generation tasks.",
+                size: "1.6GB",
+                parameters: "2B",
+                accuracy: "94%"
+            },
+            {
+                id: 2,
+                title: "MobileBERT",
+                author: "Google",
+                category: "text",
+                tags: ["NLP", "Classification", "QA"],
+                description: "BERT-based model optimized for mobile devices. Excellent for text classification and question answering.",
+                size: "420MB",
+                parameters: "25M",
+                accuracy: "89%"
+            },
+            {
+                id: 3,
+                title: "EfficientNet-Lite",
+                author: "Google",
+                category: "vision",
+                tags: ["Image Classification", "CNN"],
+                description: "Efficient image classification model with state-of-the-art accuracy for mobile deployment.",
+                size: "25MB",
+                parameters: "5M",
+                accuracy: "92%"
+            },
+            {
+                id: 4,
+                title: "YOLOv5-Nano",
+                author: "Ultralytics",
+                category: "vision",
+                tags: ["Object Detection", "Real-time"],
+                description: "Ultra-fast object detection model optimized for real-time applications on mobile devices.",
+                size: "6MB",
+                parameters: "1.9M",
+                accuracy: "87%"
+            },
+            {
+                id: 5,
+                title: "Whisper Tiny",
+                author: "OpenAI",
+                category: "audio",
+                tags: ["Speech Recognition", "Translation"],
+                description: "Compact speech recognition model supporting multiple languages and translation capabilities.",
+                size: "75MB",
+                parameters: "39M",
+                accuracy: "91%"
+            },
+            {
+                id: 6,
+                title: "CLIP-ViT",
+                author: "OpenAI",
+                category: "multimodal",
+                tags: ["Vision-Language", "Zero-shot"],
+                description: "Vision-language model for image-text understanding and zero-shot classification.",
+                size: "350MB",
+                parameters: "150M",
+                accuracy: "88%"
+            },
+            {
+                id: 7,
+                title: "DistilGPT2",
+                author: "Hugging Face",
+                category: "text",
+                tags: ["Text Generation", "Lightweight"],
+                description: "Distilled version of GPT2, maintaining quality while reducing size for mobile deployment.",
+                size: "330MB",
+                parameters: "82M",
+                accuracy: "85%"
+            },
+            {
+                id: 8,
+                title: "MobileNetV3",
+                author: "Google",
+                category: "vision",
+                tags: ["Image Classification", "Efficient"],
+                description: "Next-generation mobile-optimized CNN architecture for image classification tasks.",
+                size: "15MB",
+                parameters: "4.2M",
+                accuracy: "90%"
+            }
+        ];
+
+        // Render models
+        function renderModels(modelsToRender = models) {
+            const grid = document.getElementById('modelsGrid');
+            grid.innerHTML = modelsToRender.map(model => `
+                <div class="model-card" data-category="${model.category}">
+                    <div class="model-header">
+                        <h3 class="model-title">${model.title}</h3>
+                        <p class="model-author">by ${model.author}</p>
+                        <div class="model-tags">
+                            ${model.tags.map(tag => `<span class="model-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="model-body">
+                        <p class="model-description">${model.description}</p>
+                        <div class="model-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Size</span>
+                                <span class="stat-value">${model.size}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Parameters</span>
+                                <span class="stat-value">${model.parameters}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Accuracy</span>
+                                <span class="stat-value">${model.accuracy}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Category</span>
+                                <span class="stat-value">${model.category}</span>
+                            </div>
+                        </div>
+                        <div class="model-actions">
+                            <a href="download.html" class="btn-model btn-download">Download</a>
+                            <a href="#" class="btn-model btn-details" onclick="showModelDetails(${model.id}); return false;">Details</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                const filtered = category === 'all' 
+                    ? models 
+                    : models.filter(model => model.category === category);
+                renderModels(filtered);
+            });
+        });
+
+        // Search functionality
+        document.getElementById('modelSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = models.filter(model => 
+                model.title.toLowerCase().includes(searchTerm) ||
+                model.description.toLowerCase().includes(searchTerm) ||
+                model.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+            renderModels(filtered);
+        });
+
+        // Show model details (placeholder function)
+        function showModelDetails(modelId) {
+            const model = models.find(m => m.id === modelId);
+            if (model) {
+                alert(`Model Details:\n\n${model.title}\n${model.description}\n\nSize: ${model.size}\nParameters: ${model.parameters}\nAccuracy: ${model.accuracy}`);
+            }
+        }
+
+        // Initialize
+        renderModels();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

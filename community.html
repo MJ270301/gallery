@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Google AI Edge Gallery</title>
+    <meta name="description" content="Join the Google AI Edge Gallery community. Connect with developers, share models, get help, and contribute to on-device AI.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .community-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .community-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .community-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .community-section {
+            padding: 80px 0;
+        }
+        
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .community-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .community-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .community-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .community-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .community-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+        
+        .btn-community {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-community:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .forums-section {
+            background: var(--background-secondary);
+            padding: 80px 0;
+        }
+        
+        .forum-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .forum-category {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .forum-category:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .forum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .forum-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .forum-count {
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .forum-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .forum-stats {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .forum-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .contribute-section {
+            padding: 80px 0;
+        }
+        
+        .contribute-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .contribute-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .contribute-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .contribute-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contribute-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .contribute-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .latest-activity {
+            background: var(--background-secondary);
+            padding: 60px 0;
+        }
+        
+        .activity-list {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+        
+        .activity-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .activity-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .activity-icon {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .activity-content {
+            flex-grow: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .activity-time {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .newsletter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-button {
+            padding: 12px 24px;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .newsletter-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        @media (max-width: 768px) {
+            .community-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link active">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="community-hero">
+            <div class="container">
+                <h1>Join Our Community</h1>
+                <p>Connect with developers, researchers, and AI enthusiasts. Share models, get help, and contribute to the future of on-device AI.</p>
+            </div>
+        </section>
+
+        <section class="community-section">
+            <div class="container">
+                <div class="community-grid">
+                    <div class="community-card">
+                        <div class="community-icon">💬</div>
+                        <h2 class="community-title">Discussion Forums</h2>
+                        <p class="community-description">Join conversations about AI models, share your experiences, and get help from the community. Our forums are active with developers and researchers from around the world.</p>
+                        <a href="#forums" class="btn-community">Browse Forums</a>
+                    </div>
+
+                    <div class="community-card">
+                        <div class="community-icon">🐛</div>
+                        <h2 class="community-title">Bug Reports & Issues</h2>
+                        <p class="community-description">Found a bug or have a feature request? Report it on our GitHub repository. Our team actively monitors and responds to community feedback.</p>
+                        <a href="https://github.com/google-ai-edge/gallery/issues" class="btn-community">Report Issue</a>
+                    </div>
+
+                    <div class="community-card">
+                        <div class="community-icon">🤝</div>
+                        <h2 class="community-title">Contributors</h2>
+                        <p class="community-description">Want to contribute to the project? We welcome contributions in code, documentation, model curation, and community support. Every contribution helps make the platform better.</p>
+                        <a href="#contribute" class="btn-community">Learn How</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="forums-section">
+            <div class="container">
+                <h2 class="section-title text-center">Community Forums</h2>
+                <p class="text-center" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Join discussions, ask questions, and share your knowledge with our vibrant community.</p>
+                
+                <div class="forum-categories">
+                    <div class="forum-category">
+                        <div class="forum-header">
+                            <h3 class="forum-title">General Discussion</h3>
+                            <span class="forum-count">234</span>
+                        </div>
+                        <p class="forum-description">General topics, announcements, and community discussions about Google AI Edge Gallery.</p>
+                        <div class="forum-stats">
+                            <div class="forum-stat">
+                                <span>💬</span>
+                                <span>1.2k posts</span>
+                            </div>
+                            <div class="forum-stat">
+                                <span>👥</span>
+                                <span>456 members</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forum-category">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Model Development</h3>
+                            <span class="forum-count">189</span>
+                        </div>
+                        <p class="forum-description">Discuss model development, optimization techniques, and share your custom models with the community.</p>
+                        <div class="forum-stats">
+                            <div class="forum-stat">
+                                <span>💬</span>
+                                <span>892 posts</span>
+                            </div>
+                            <div class="forum-stat">
+                                <span>👥</span>
+                                <span>234 members</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forum-category">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Technical Support</h3>
+                            <span class="forum-count">156</span>
+                        </div>
+                        <p class="forum-description">Get help with installation, troubleshooting, and technical issues. Community experts are here to help.</p>
+                        <div class="forum-stats">
+                            <div class="forum-stat">
+                                <span>💬</span>
+                                <span>678 posts</span>
+                            </div>
+                            <div class="forum-stat">
+                                <span>👥</span>
+                                <span>189 members</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forum-category">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Feature Requests</h3>
+                            <span class="forum-count">98</span>
+                        </div>
+                        <p class="forum-description">Suggest new features, vote on existing requests, and help shape the future of the platform.</p>
+                        <div class="forum-stats">
+                            <div class="forum-stat">
+                                <span>💬</span>
+                                <span>445 posts</span>
+                            </div>
+                            <div class="forum-stat">
+                                <span>👥</span>
+                                <span>167 members</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forum-category">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Showcase & Projects</h3>
+                            <span class="forum-count">67</span>
+                        </div>
+                        <p class="forum-description">Share your projects, use cases, and creative applications built with Google AI Edge Gallery.</p>
+                        <div class="forum-stats">
+                            <div class="forum-stat">
+                                <span>💬</span>
+                                <span>234 posts</span>
+                            </div>
+                            <div class="forum-stat">
+                                <span>👥</span>
+                                <span>123 members</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forum-category">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Research & Papers</h3>
+                            <span class="forum-count">45</span>
+                        </div>
+                        <p class="forum-description">Discuss research papers, academic findings, and scientific applications of on-device AI.</p>
+                        <div class="forum-stats">
+                            <div class="forum-stat">
+                                <span>💬</span>
+                                <span>178 posts</span>
+                            </div>
+                            <div class="forum-stat">
+                                <span>👥</span>
+                                <span>89 members</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contribute-section">
+            <div class="container">
+                <h2 class="section-title text-center">How to Contribute</h2>
+                <p class="text-center" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">There are many ways to contribute to Google AI Edge Gallery. Find the one that matches your skills and interests.</p>
+                
+                <div class="contribute-grid">
+                    <div class="contribute-card">
+                        <div class="contribute-icon">💻</div>
+                        <h3 class="contribute-title">Code Development</h3>
+                        <p class="contribute-description">Contribute to the app's source code, fix bugs, or implement new features.</p>
+                        <a href="https://github.com/google-ai-edge/gallery" class="btn-community btn-secondary">View Code</a>
+                    </div>
+
+                    <div class="contribute-card">
+                        <div class="contribute-icon">📚</div>
+                        <h3 class="contribute-title">Documentation</h3>
+                        <p class="contribute-description">Help improve documentation, write tutorials, or translate content to other languages.</p>
+                        <a href="docs.html" class="btn-community btn-secondary">Improve Docs</a>
+                    </div>
+
+                    <div class="contribute-card">
+                        <div class="contribute-icon">🤖</div>
+                        <h3 class="contribute-title">Model Curation</h3>
+                        <p class="contribute-description">Help test, evaluate, and curate AI models for the platform.</p>
+                        <a href="models.html" class="btn-community btn-secondary">Browse Models</a>
+                    </div>
+
+                    <div class="contribute-card">
+                        <div class="contribute-icon">🧪</div>
+                        <h3 class="contribute-title">Testing & QA</h3>
+                        <p class="contribute-description">Test new features, report bugs, and help ensure platform stability.</p>
+                        <a href="https://github.com/google-ai-edge/gallery/issues" class="btn-community btn-secondary">Report Issues</a>
+                    </div>
+
+                    <div class="contribute-card">
+                        <div class="contribute-icon">🎨</div>
+                        <h3 class="contribute-title">Design & UX</h3>
+                        <p class="contribute-description">Help improve the user interface and user experience design.</p>
+                        <a href="#forums" class="btn-community btn-secondary">Share Ideas</a>
+                    </div>
+
+                    <div class="contribute-card">
+                        <div class="contribute-icon">📢</div>
+                        <h3 class="contribute-title">Community Support</h3>
+                        <p class="contribute-description">Help answer questions in forums and support other community members.</p>
+                        <a href="#forums" class="btn-community btn-secondary">Join Forums</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-activity">
+            <div class="container">
+                <h2 class="section-title text-center">Latest Community Activity</h2>
+                
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">📝</div>
+                        <div class="activity-content">
+                            <div class="activity-title">New tutorial: Building custom models for Edge Gallery</div>
+                            <div class="activity-meta">by @techenthusiast in Model Development</div>
+                        </div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">💬</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Discussion: Best practices for model optimization</div>
+                            <div class="activity-meta">by @mlresearcher in General Discussion</div>
+                        </div>
+                        <div class="activity-time">5 hours ago</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">🔧</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Bug fixed: Audio transcription crashes on certain devices</div>
+                            <div class="activity-meta">by @devteam in Technical Support</div>
+                        </div>
+                        <div class="activity-time">1 day ago</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">🎉</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Showcase: Real-time translation app built with Edge Gallery</div>
+                            <div class="activity-meta">by @appdeveloper in Showcase & Projects</div>
+                        </div>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">📊</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Research: Performance comparison of on-device vs cloud AI</div>
+                            <div class="activity-meta">by @datascientist in Research & Papers</div>
+                        </div>
+                        <div class="activity-time">3 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="container">
+                <h2>Stay Connected</h2>
+                <p>Get the latest updates, community highlights, and project news delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Join?</h2>
+                    <p>Become part of our growing community of on-device AI enthusiasts and developers.</p>
+                    <a href="download.html" class="btn btn-primary btn-large">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with email: ${email}\n\nYou'll receive our next newsletter soon!`);
+            event.target.reset();
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

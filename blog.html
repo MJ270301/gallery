@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Google AI Edge Gallery</title>
+    <meta name="description" content="Read the latest news, updates, and insights about on-device AI and Google AI Edge Gallery.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .blog-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .blog-section {
+            padding: 80px 0;
+        }
+        
+        .blog-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+        }
+        
+        .blog-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .author-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .blog-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        
+        .blog-excerpt {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .blog-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-tag {
+            padding: 4px 8px;
+            background: var(--background-secondary);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .read-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover {
+            gap: 1rem;
+        }
+        
+        .featured-post {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        
+        .featured-post .blog-image {
+            height: auto;
+            min-height: 300px;
+        }
+        
+        .featured-post .blog-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-post .blog-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-post .blog-excerpt {
+            -webkit-line-clamp: 4;
+            font-size: 1.05rem;
+        }
+        
+        .newsletter-section {
+            background: var(--background-secondary);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-button {
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .newsletter-button:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .page-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .page-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="blog-hero">
+            <div class="container">
+                <h1>Blog & Updates</h1>
+                <p>Stay updated with the latest news, insights, and developments in on-device AI and Google AI Edge Gallery.</p>
+            </div>
+        </section>
+
+        <section class="blog-section">
+            <div class="container">
+                <div class="blog-filters">
+                    <button class="filter-btn active" data-category="all">All Posts</button>
+                    <button class="filter-btn" data-category="updates">Updates</button>
+                    <button class="filter-btn" data-category="tutorials">Tutorials</button>
+                    <button class="filter-btn" data-category="research">Research</button>
+                    <button class="filter-btn" data-category="community">Community</button>
+                </div>
+
+                <div class="blog-grid" id="blogGrid">
+                    <!-- Featured Post -->
+                    <article class="featured-post" data-category="updates">
+                        <div class="blog-image">
+                            <span class="blog-category">Updates</span>
+                            🚀
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">GT</div>
+                                    <span>Google Team</span>
+                                </div>
+                                <span>Nov 15, 2024</span>
+                            </div>
+                            <h2 class="blog-title">Version 1.0.6 Released: Major Performance Improvements</h2>
+                            <p class="blog-excerpt">We're excited to announce the latest release of Google AI Edge Gallery with significant performance improvements, new model support, and enhanced user experience. This update includes optimized inference speeds, reduced memory usage, and support for 15 additional AI models.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Release</span>
+                                <span class="blog-tag">Performance</span>
+                                <span class="blog-tag">New Features</span>
+                            </div>
+                            <a href="#" class="read-more">Read Full Article →</a>
+                        </div>
+                    </article>
+
+                    <!-- Regular Blog Posts -->
+                    <article class="blog-card" data-category="tutorials">
+                        <div class="blog-image">
+                            <span class="blog-category">Tutorials</span>
+                            📚
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">SC</div>
+                                    <span>Sarah Chen</span>
+                                </div>
+                                <span>Nov 10, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Building Custom Models for Edge Devices</h3>
+                            <p class="blog-excerpt">Learn how to optimize and deploy custom AI models for on-device inference. This comprehensive guide covers model quantization, pruning, and performance tuning techniques.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Tutorial</span>
+                                <span class="blog-tag">ML Engineering</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-category="research">
+                        <div class="blog-image">
+                            <span class="blog-category">Research</span>
+                            🔬
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">JP</div>
+                                    <span>Dr. James Park</span>
+                                </div>
+                                <span>Nov 8, 2024</span>
+                            </div>
+                            <h3 class="blog-title">The Future of On-Device Large Language Models</h3>
+                            <p class="blog-excerpt">Exploring the latest research in efficient LLMs that can run entirely on mobile devices. We discuss recent breakthroughs in model architecture and optimization.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Research</span>
+                                <span class="blog-tag">LLMs</span>
+                                <span class="blog-tag">Mobile AI</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-category="community">
+                        <div class="blog-image">
+                            <span class="blog-category">Community</span>
+                            🤝
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">MR</div>
+                                    <span>Michael Rodriguez</span>
+                                </div>
+                                <span>Nov 5, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Community Spotlight: Amazing Projects Built with Edge Gallery</h3>
+                            <p class="blog-excerpt">Showcasing incredible projects from our community members. From real-time translation apps to creative AI art generators, see what's possible with on-device AI.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Community</span>
+                                <span class="blog-tag">Showcase</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-category="tutorials">
+                        <div class="blog-image">
+                            <span class="blog-category">Tutorials</span>
+                            🎨
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">EJ</div>
+                                    <span>Emily Johnson</span>
+                                </div>
+                                <span>Nov 1, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Designing AI-Powered Mobile Experiences</h3>
+                            <p class="blog-excerpt">Best practices for designing user-friendly interfaces that incorporate AI features. Learn how to create intuitive workflows for AI interactions.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">UX Design</span>
+                                <span class="blog-tag">Mobile</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-category="research">
+                        <div class="blog-image">
+                            <span class="blog-category">Research</span>
+                            📊
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">LW</div>
+                                    <span>Dr. Lisa Wang</span>
+                                </div>
+                                <span>Oct 28, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Benchmarking On-Device vs Cloud AI Performance</h3>
+                            <p class="blog-excerpt">Comprehensive performance analysis comparing on-device AI inference with cloud-based alternatives. Includes latency, cost, and privacy considerations.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Benchmark</span>
+                                <span class="blog-tag">Performance</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-category="updates">
+                        <div class="blog-image">
+                            <span class="blog-category">Updates</span>
+                            🔧
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">AT</div>
+                                    <span>Alex Thompson</span>
+                                </div>
+                                <span>Oct 25, 2024</span>
+                            </div>
+                            <h3 class="blog-title">New Model Gallery: 50+ AI Models Now Available</h3>
+                            <p class="blog-excerpt">We've expanded our model library with 50+ curated AI models spanning text, vision, and audio. Discover models for every use case and skill level.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Models</span>
+                                <span class="blog-tag">Library</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-category="community">
+                        <div class="blog-image">
+                            <span class="blog-category">Community</span>
+                            💬
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">SC</div>
+                                    <span>Sarah Chen</span>
+                                </div>
+                                <span>Oct 20, 2024</span>
+                            </div>
+                            <h3 class="blog-title">How to Contribute to Open Source AI Projects</h3>
+                            <p class="blog-excerpt">A guide for developers who want to contribute to AI open source projects. Learn about code contributions, documentation, and community building.</p>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Open Source</span>
+                                <span class="blog-tag">Contributing</span>
+                            </div>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pagination">
+                    <a href="#" class="page-btn">←</a>
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <a href="#" class="page-btn">→</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter-section">
+            <div class="container">
+                <h2>Stay Updated</h2>
+                <p>Get the latest blog posts and project updates delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Explore On-Device AI?</h2>
+                    <p>Download Google AI Edge Gallery and start building amazing AI-powered experiences.</p>
+                    <a href="download.html" class="btn btn-primary btn-large">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Blog filtering functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                const posts = document.querySelectorAll('.blog-card, .featured-post');
+                
+                posts.forEach(post => {
+                    if (category === 'all' || post.dataset.category === category) {
+                        post.style.display = post.classList.contains('featured-post') ? 'grid' : 'block';
+                    } else {
+                        post.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Newsletter form handler
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing to our blog updates!\n\nYou'll receive the latest posts at: ${email}`);
+            event.target.reset();
+        }
+
+        // Add click handlers for blog posts
+        document.querySelectorAll('.blog-card, .featured-post').forEach(post => {
+            post.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('read-more') && !e.target.closest('.read-more')) {
+                    const title = this.querySelector('.blog-title, h2').textContent;
+                    alert(`Opening full article: "${title}"\n\nIn a real implementation, this would navigate to the full blog post.`);
+                }
+            });
+        });
+
+        // Handle read more links
+        document.querySelectorAll('.read-more').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const postTitle = this.closest('.blog-card, .featured-post').querySelector('.blog-title, h2').textContent;
+                alert(`Reading full article: "${postTitle}"\n\nIn a real implementation, this would navigate to the full blog post.`);
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
