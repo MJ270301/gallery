@@ -182,6 +182,35 @@ fun SettingsDialog(
             }
           }
 
+          // Dynamic color toggle (Android 12+ only).
+          if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+              Text(
+                "Dynamic Color",
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+              )
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Text(
+                  "Use system colors",
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                androidx.compose.material3.Switch(
+                  checked = ThemeSettings.useDynamicColor.value,
+                  onCheckedChange = { isChecked ->
+                    ThemeSettings.useDynamicColor.value = isChecked
+                    // Save to data store if needed
+                    // modelManagerViewModel.saveUseDynamicColor(isChecked)
+                  },
+                )
+              }
+            }
+          }
+
           // HF Token management.
           Column(
             modifier = Modifier.fillMaxWidth(),

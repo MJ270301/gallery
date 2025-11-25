@@ -45,7 +45,13 @@ class MainActivity : ComponentActivity() {
       // See: https://issuetracker.google.com/issues/298296168
       window.isNavigationBarContrastEnforced = false
     }
-    setContent { GalleryTheme { Surface(modifier = Modifier.fillMaxSize()) { GalleryApp() } } }
+    setContent { 
+      GalleryTheme(useDynamicColor = ThemeSettings.useDynamicColor.value) { 
+        Surface(modifier = Modifier.fillMaxSize()) { 
+          GalleryApp() 
+        } 
+      } 
+    }
     // Keep the screen on while the app is running for better demo experience.
     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
   }
