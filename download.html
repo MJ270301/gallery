@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download - Google AI Edge Gallery</title>
+    <meta name="description" content="Download Google AI Edge Gallery for Android. Get the latest version from Google Play Store or download APK directly.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .download-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .download-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .download-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .download-section {
+            padding: 80px 0;
+        }
+        
+        .download-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .download-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .download-card.featured {
+            border: 2px solid var(--primary-color);
+        }
+        
+        .download-card.featured::before {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+        
+        .download-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .download-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .download-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .download-requirements {
+            background: var(--background-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .download-requirements h4 {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .download-requirements ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .download-requirements li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 0.25rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .download-requirements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .btn-download {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-download:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .version-info {
+            background: var(--background-secondary);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .version-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .version-item {
+            text-align: center;
+        }
+        
+        .version-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .version-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .compatibility-section {
+            background: var(--background-secondary);
+            padding: 60px 0;
+        }
+        
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .compatibility-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .compatibility-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .compatibility-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .compatibility-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .compatibility-list {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .compatibility-list li {
+            padding: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .installation-guide {
+            padding: 80px 0;
+        }
+        
+        .guide-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step-card {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background: var(--primary-color);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .step-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid;
+        }
+        
+        .alert-warning {
+            background: #fff3e0;
+            border-color: var(--warning-color);
+            color: #e65100;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            border-color: var(--primary-color);
+            color: #1565c0;
+        }
+        
+        @media (max-width: 768px) {
+            .download-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .download-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link active">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="download-hero">
+            <div class="container">
+                <h1>Download Google AI Edge Gallery</h1>
+                <p>Get the latest version of our on-device AI app. Choose your preferred download method below.</p>
+            </div>
+        </section>
+
+        <section class="download-section">
+            <div class="container">
+                <div class="download-options">
+                    <div class="download-card featured">
+                        <div class="download-icon">📱</div>
+                        <h2 class="download-title">Google Play Store</h2>
+                        <p class="download-description">The easiest way to install and keep the app updated automatically.</p>
+                        
+                        <div class="download-requirements">
+                            <h4>Requirements:</h4>
+                            <ul>
+                                <li>Android 12 or higher</li>
+                                <li>Google Play account</li>
+                                <li>2GB available storage</li>
+                                <li>4GB RAM minimum</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery" class="btn-download">
+                            <span>🎮</span>
+                            Download from Google Play
+                        </a>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon">📦</div>
+                        <h2 class="download-title">Direct APK Download</h2>
+                        <p class="download-description">Download the APK file directly for manual installation.</p>
+                        
+                        <div class="download-requirements">
+                            <h4>Requirements:</h4>
+                            <ul>
+                                <li>Android 12 or higher</li>
+                                <li>"Unknown sources" enabled</li>
+                                <li>2GB available storage</li>
+                                <li>4GB RAM minimum</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="https://github.com/google-ai-edge/gallery/releases/latest" class="btn-download">
+                            <span>⬇️</span>
+                            Download APK
+                        </a>
+                    </div>
+                </div>
+
+                <div class="version-info">
+                    <h2 class="text-center mb-3">Current Version Information</h2>
+                    <div class="version-grid">
+                        <div class="version-item">
+                            <div class="version-label">Version</div>
+                            <div class="version-value">1.0.6</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Released</div>
+                            <div class="version-value">Nov 2024</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Size</div>
+                            <div class="version-value">45 MB</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Min Android</div>
+                            <div class="version-value">12+</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>Important:</strong> You must uninstall all previous versions of the app before installing this one. Past versions will no longer be working and supported.
+                </div>
+            </div>
+        </section>
+
+        <section class="compatibility-section">
+            <div class="container">
+                <h2 class="section-title text-center">Device Compatibility</h2>
+                <div class="compatibility-grid">
+                    <div class="compatibility-card">
+                        <div class="compatibility-icon">📱</div>
+                        <h3 class="compatibility-title">Android Version</h3>
+                        <ul class="compatibility-list">
+                            <li>✓ Android 12 (API 31)</li>
+                            <li>✓ Android 13 (API 33)</li>
+                            <li>✓ Android 14 (API 34)</li>
+                            <li>✓ Android 15 (API 35)</li>
+                        </ul>
+                    </div>
+                    <div class="compatibility-card">
+                        <div class="compatibility-icon">💾</div>
+                        <h3 class="compatibility-title">Hardware Requirements</h3>
+                        <ul class="compatibility-list">
+                            <li>✓ ARMv7 or ARM64 processor</li>
+                            <li>✓ NEON support recommended</li>
+                            <li>✓ 4GB RAM minimum</li>
+                            <li>✓ 8GB+ RAM recommended</li>
+                        </ul>
+                    </div>
+                    <div class="compatibility-card">
+                        <div class="compatibility-icon">🗂️</div>
+                        <h3 class="compatibility-title">Storage Space</h3>
+                        <ul class="compatibility-list">
+                            <li>✓ 2GB free minimum</li>
+                            <li>✓ 8GB+ recommended</li>
+                            <li>✓ Additional space for models</li>
+                            <li>✓ Models: 100MB - 2GB each</li>
+                        </ul>
+                    </div>
+                    <div class="compatibility-card">
+                        <div class="compatibility-icon">🔧</div>
+                        <h3 class="compatibility-title">Permissions</h3>
+                        <ul class="compatibility-list">
+                            <li>✓ Camera (for image analysis)</li>
+                            <li>✓ Microphone (for audio)</li>
+                            <li>✓ Storage (for models)</li>
+                            <li>✓ Network (for downloads)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="installation-guide">
+            <div class="container">
+                <h2 class="section-title text-center mb-4">Installation Guide</h2>
+                <div class="guide-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Check Device Compatibility</h3>
+                            <p>Ensure your device meets the minimum requirements: Android 12+, 4GB RAM, and 2GB available storage space.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Uninstall Previous Versions</h3>
+                            <p>If you have a previous version installed, go to Settings > Apps > Google AI Edge Gallery > Uninstall to remove it completely.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Download the App</h3>
+                            <p>Choose your preferred download method: Google Play Store for automatic updates, or direct APK for manual installation.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Install and Launch</h3>
+                            <p>For APK installs, enable "Unknown sources" in settings. Tap the downloaded file and follow the installation prompts.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Grant Permissions</h3>
+                            <p>Launch the app and grant the necessary permissions for camera, microphone, storage, and network access when prompted.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Download Your First Model</h3>
+                            <p>Open the Model Manager, browse available models, and download your first AI model to start exploring on-device AI!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Need Help?</strong> If you encounter any issues during installation, check our <a href="docs.html#troubleshooting">troubleshooting guide</a> or <a href="community.html">community forums</a> for assistance.
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Get Started?</h2>
+                    <p>Join thousands of users experiencing the future of on-device AI.</p>
+                    <a href="https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery" class="btn btn-primary btn-large">Download Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Google AI Edge Gallery</title>
+    <meta name="description" content="Learn about Google AI Edge Gallery - our mission, team, and the future of on-device AI.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .about-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .mission-section {
+            padding: 80px 0;
+            background: var(--background-secondary);
+        }
+        
+        .mission-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .mission-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+        
+        .mission-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .value-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .value-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .team-section {
+            padding: 80px 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .team-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .team-info {
+            padding: 1.5rem;
+        }
+        
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .team-role {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .team-bio {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-section {
+            padding: 80px 0;
+            background: var(--background-secondary);
+        }
+        
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-left: 50%;
+            padding-right: 0;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .timeline-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .timeline-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 4px solid white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .stats-section {
+            padding: 80px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                justify-content: flex-start;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(even) {
+                padding-left: 80px;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link active">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <div class="container">
+                <h1>About Google AI Edge Gallery</h1>
+                <p>Empowering developers and users to explore the future of on-device artificial intelligence</p>
+            </div>
+        </section>
+
+        <section class="mission-section">
+            <div class="container">
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>We believe that the future of AI should be accessible, private, and efficient. Google AI Edge Gallery is designed to democratize access to cutting-edge AI models by running them directly on your device, ensuring privacy, reducing latency, and enabling AI functionality even without an internet connection.</p>
+                    <p>Our experimental platform brings together the best of Google's AI research with practical, user-friendly applications that showcase what's possible when AI runs locally on mobile devices.</p>
+                    
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon">🔒</div>
+                            <h3 class="value-title">Privacy First</h3>
+                            <p class="value-description">All AI processing happens locally on your device, keeping your data private and secure.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">⚡</div>
+                            <h3 class="value-title">Lightning Fast</h3>
+                            <p class="value-description">On-device inference eliminates network latency for instant AI responses.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🌐</div>
+                            <h3 class="value-title">Offline Capable</h3>
+                            <p class="value-description">Once models are downloaded, AI functionality works completely offline.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🔬</div>
+                            <h3 class="value-title">Experimental Innovation</h3>
+                            <p class="value-description">Pushing the boundaries of what's possible with on-device AI technology.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="container">
+                <h2 class="section-title text-center">Our Team</h2>
+                <p class="text-center mb-4" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">A dedicated team of researchers, engineers, and designers passionate about the future of on-device AI.</p>
+                
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-image">👨‍💻</div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. Sarah Chen</h3>
+                            <p class="team-role">Lead AI Researcher</p>
+                            <p class="team-bio">Specializing in efficient neural networks and mobile AI optimization. PhD from Stanford with 10+ years in machine learning research.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">👩‍💻</div>
+                        <div class="team-info">
+                            <h3 class="team-name">Michael Rodriguez</h3>
+                            <p class="team-role">Mobile Engineering Lead</p>
+                            <p class="team-bio">Expert in Android development and performance optimization. Previously led mobile teams at major tech companies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">👨‍🎨</div>
+                        <div class="team-info">
+                            <h3 class="team-name">Emily Johnson</h3>
+                            <p class="team-role">UX Design Director</p>
+                            <p class="team-bio">Passionate about making complex AI technology accessible and intuitive for everyone through thoughtful design.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">👩‍🔬</div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. James Park</h3>
+                            <p class="team-role">ML Infrastructure Engineer</p>
+                            <p class="team-bio">Building scalable systems for model deployment and optimization. Focus on edge computing and distributed AI.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">👨‍💼</div>
+                        <div class="team-info">
+                            <h3 class="team-name">Alex Thompson</h3>
+                            <p class="team-role">Product Manager</p>
+                            <p class="team-bio">Bridging the gap between technical innovation and user needs. Background in both engineering and product strategy.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">👩‍💻</div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. Lisa Wang</h3>
+                            <p class="team-role">Computer Vision Specialist</p>
+                            <p class="team-bio">Expert in image recognition and multimodal AI systems. Contributing to cutting-edge vision models for mobile.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-section">
+            <div class="container">
+                <h2 class="section-title text-center">Our Journey</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Q1 2024</div>
+                            <h3 class="timeline-title">Project Inception</h3>
+                            <p class="timeline-description">Google AI Edge Gallery project launched with the goal of democratizing on-device AI access.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Q2 2024</div>
+                            <h3 class="timeline-title">Alpha Release</h3>
+                            <p class="timeline-description">Internal testing with initial set of 20 AI models and basic chat functionality.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Q3 2024</div>
+                            <h3 class="timeline-title">Beta Launch</h3>
+                            <p class="timeline-description">Public beta release with 50+ models, image analysis, audio transcription, and prompt lab features.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Q4 2024</div>
+                            <h3 class="timeline-title">Official Release</h3>
+                            <p class="timeline-description">Official launch on Google Play Store with enhanced features and improved performance.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2025</div>
+                            <h3 class="timeline-title">Future Expansion</h3>
+                            <p class="timeline-description">iOS version planned, along with advanced features and expanded model library.</p>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <h2 class="section-title text-center">By the Numbers</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">AI Models</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Offline Processing</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.8⭐</div>
+                        <div class="stat-label">User Rating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Join Our Journey</h2>
+                    <p>Be part of the future of on-device AI. Download the app and start exploring today.</p>
+                    <a href="download.html" class="btn btn-primary btn-large">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

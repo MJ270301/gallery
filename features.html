@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Google AI Edge Gallery</title>
+    <meta name="description" content="Discover the powerful features of Google AI Edge Gallery - multi-model support, offline processing, image analysis, and more.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .features-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .features-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .features-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .detailed-features {
+            padding: 80px 0;
+        }
+        
+        .feature-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        
+        .feature-detail:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .feature-detail:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .feature-detail h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .feature-detail p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .feature-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .tech-stack {
+            background: var(--background-secondary);
+            padding: 60px 0;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .tech-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .tech-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .feature-detail:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .features-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link active">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="features-hero">
+            <div class="container">
+                <h1>Powerful Features for On-Device AI</h1>
+                <p>Experience cutting-edge AI capabilities running entirely on your Android device, with privacy, speed, and offline functionality at the core.</p>
+            </div>
+        </section>
+
+        <section class="detailed-features">
+            <div class="container">
+                <div class="feature-detail">
+                    <div class="feature-content">
+                        <h3>🤖 Multi-Model Support</h3>
+                        <p>Switch between different AI models from Hugging Face and compare their performance in real-time. Find the perfect model for your specific use case.</p>
+                        <ul class="feature-list">
+                            <li>50+ pre-curated AI models</li>
+                            <li>Easy model switching and comparison</li>
+                            <li>Performance benchmarking for each model</li>
+                            <li>Custom model import support</li>
+                        </ul>
+                        <a href="models.html" class="btn btn-primary">Explore Models</a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="https://github.com/user-attachments/assets/a48be969-f57e-4497-9ecf-8feb35f2ba71" alt="Model Management Interface">
+                    </div>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-content">
+                        <h3>🖼️ Ask Image</h3>
+                        <p>Upload images and ask questions about them. Get detailed descriptions, solve visual problems, or identify objects with advanced computer vision.</p>
+                        <ul class="feature-list">
+                            <li>Visual question answering</li>
+                            <li>Object detection and recognition</li>
+                            <li>Image description generation</li>
+                            <li>OCR and text extraction</li>
+                        </ul>
+                        <a href="docs.html#image-features" class="btn btn-primary">Learn More</a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="https://github.com/user-attachments/assets/1977af6f-ee7e-41b3-aac1-a642c66c0058" alt="Image Analysis Interface">
+                    </div>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-content">
+                        <h3>🎙️ Audio Scribe</h3>
+                        <p>Transcribe uploaded or recorded audio clips into text or translate them into different languages with on-device speech processing.</p>
+                        <ul class="feature-list">
+                            <li>Real-time speech-to-text</li>
+                            <li>Multi-language translation</li>
+                            <li>Audio recording and upload</li>
+                            <li>Speaker identification</li>
+                        </ul>
+                        <a href="docs.html#audio-features" class="btn btn-primary">Try Audio Features</a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="https://github.com/user-attachments/assets/d155d458-b822-415d-9252-7e825fe8c9c0" alt="Audio Processing Interface">
+                    </div>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-content">
+                        <h3>✍️ Prompt Lab</h3>
+                        <p>Summarize, rewrite, generate code, or use freeform prompts to explore single-turn LLM use cases with powerful text generation.</p>
+                        <ul class="feature-list">
+                            <li>Text summarization</li>
+                            <li>Code generation and explanation</li>
+                            <li>Content rewriting and enhancement</li>
+                            <li>Creative writing assistance</li>
+                        </ul>
+                        <a href="docs.html#prompt-lab" class="btn btn-primary">Explore Prompt Lab</a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="https://github.com/user-attachments/assets/2a9679ea-f191-4ffd-87db-6726f7c1057d" alt="Prompt Lab Interface">
+                    </div>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-content">
+                        <h3>💬 AI Chat</h3>
+                        <p>Engage in multi-turn conversations with AI models. Maintain context across conversations for natural, flowing dialogues.</p>
+                        <ul class="feature-list">
+                            <li>Multi-turn conversation support</li>
+                            <li>Context preservation</li>
+                            <li>Conversation history</li>
+                            <li>Real-time response streaming</li>
+                        </ul>
+                        <a href="docs.html#chat-features" class="btn btn-primary">Start Chatting</a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="https://github.com/user-attachments/assets/2a60c8d0-ef4e-4040-a948-fa73f6a622b4" alt="Chat Interface">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-stack">
+            <div class="container">
+                <h2 class="section-title">Built with Cutting-Edge Technology</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-icon">🔧</div>
+                        <h4>Google AI Edge</h4>
+                        <p>Core APIs and tools for on-device ML</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">⚡</div>
+                        <h4>LiteRT</h4>
+                        <p>Lightweight runtime for optimized model execution</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">🧠</div>
+                        <h4>LLM Inference API</h4>
+                        <p>Powering on-device Large Language Models</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">🤗</div>
+                        <h4>Hugging Face</h4>
+                        <p>Model discovery and download integration</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">📱</div>
+                        <h4>Android 12+</h4>
+                        <p>Latest Android capabilities and optimizations</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon">🔒</div>
+                        <h4>Privacy-First</h4>
+                        <p>All processing happens locally on your device</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Experience These Features?</h2>
+                    <p>Download Google AI Edge Gallery and start exploring on-device AI today.</p>
+                    <a href="download.html" class="btn btn-primary btn-large">Download Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

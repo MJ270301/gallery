@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Google AI Edge Gallery</title>
+    <meta name="description" content="Complete documentation for Google AI Edge Gallery. Learn how to use features, install models, and develop with our platform.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        .docs-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .docs-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .docs-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            padding: 60px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .docs-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .docs-nav {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+        
+        .docs-nav h3 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .docs-nav ul {
+            list-style: none;
+        }
+        
+        .docs-nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .docs-nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .docs-nav a:hover {
+            color: var(--primary-color);
+            background: var(--background-secondary);
+            padding-left: 0.5rem;
+        }
+        
+        .docs-nav a.active {
+            color: var(--primary-color);
+            font-weight: 500;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 0.5rem;
+        }
+        
+        .docs-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 3rem;
+        }
+        
+        .doc-section {
+            margin-bottom: 3rem;
+        }
+        
+        .doc-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .doc-section h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+        
+        .doc-section h4 {
+            font-size: 1.25rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--text-primary);
+        }
+        
+        .doc-section p {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .doc-section ul, .doc-section ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        
+        .doc-section li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            border-color: var(--primary-color);
+            color: #1565c0;
+        }
+        
+        .alert-warning {
+            background: #fff3e0;
+            border-color: var(--warning-color);
+            color: #e65100;
+        }
+        
+        .alert-success {
+            background: #e8f5e8;
+            border-color: var(--secondary-color);
+            color: #2e7d32;
+        }
+        
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary-color);
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: var(--background-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-card h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .doc-table th,
+        .doc-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .doc-table th {
+            background: var(--background-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .doc-table tr:hover {
+            background: var(--background-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .docs-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .docs-sidebar {
+                position: static;
+            }
+            
+            .docs-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .docs-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>AI Edge Gallery</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="features.html" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="models.html" class="nav-link">Models</a></li>
+                    <li class="nav-item"><a href="docs.html" class="nav-link active">Documentation</a></li>
+                    <li class="nav-item"><a href="download.html" class="nav-link">Download</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="docs-hero">
+            <div class="container">
+                <h1>Documentation</h1>
+                <p>Complete guide to using Google AI Edge Gallery. Learn how to install, configure, and make the most of on-device AI.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="docs-layout">
+                <aside class="docs-sidebar">
+                    <nav class="docs-nav">
+                        <h3>Getting Started</h3>
+                        <ul>
+                            <li><a href="#installation" class="nav-link active">Installation</a></li>
+                            <li><a href="#requirements" class="nav-link">Requirements</a></li>
+                            <li><a href="#quick-start" class="nav-link">Quick Start</a></li>
+                        </ul>
+                        
+                        <h3>Features</h3>
+                        <ul>
+                            <li><a href="#chat-features" class="nav-link">AI Chat</a></li>
+                            <li><a href="#image-features" class="nav-link">Ask Image</a></li>
+                            <li><a href="#audio-features" class="nav-link">Audio Scribe</a></li>
+                            <li><a href="#prompt-lab" class="nav-link">Prompt Lab</a></li>
+                        </ul>
+                        
+                        <h3>Advanced</h3>
+                        <ul>
+                            <li><a href="#custom-models" class="nav-link">Custom Models</a></li>
+                            <li><a href="#troubleshooting" class="nav-link">Troubleshooting</a></li>
+                            <li><a href="#api-reference" class="nav-link">API Reference</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="docs-content">
+                    <section id="installation" class="doc-section">
+                        <h2>Installation</h2>
+                        
+                        <div class="alert alert-info">
+                            <strong>Important:</strong> You must uninstall all previous versions of the app before installing this one.
+                        </div>
+
+                        <h3>From Google Play Store</h3>
+                        <ol class="step-list">
+                            <li>Open Google Play Store on your Android device</li>
+                            <li>Search for "Google AI Edge Gallery"</li>
+                            <li>Tap "Install" to download and install the app</li>
+                            <li>Open the app and grant necessary permissions</li>
+                        </ol>
+
+                        <h3>From APK File</h3>
+                        <ol class="step-list">
+                            <li>Visit our <a href="https://github.com/google-ai-edge/gallery/releases/latest">GitHub Releases</a> page</li>
+                            <li>Download the latest APK file</li>
+                            <li>Enable "Install from unknown sources" in your device settings</li>
+                            <li>Tap the APK file to install</li>
+                        </ol>
+                    </section>
+
+                    <section id="requirements" class="doc-section">
+                        <h2>System Requirements</h2>
+                        
+                        <div class="table-container">
+                            <table class="doc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Requirement</th>
+                                        <th>Minimum</th>
+                                        <th>Recommended</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Android Version</td>
+                                        <td>Android 12</td>
+                                        <td>Android 13+</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RAM</td>
+                                        <td>4GB</td>
+                                        <td>8GB+</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Storage</td>
+                                        <td>2GB free</td>
+                                        <td>8GB+ free</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Processor</td>
+                                        <td>ARMv7 or ARM64</td>
+                                        <td>ARM64 with NEON</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="quick-start" class="doc-section">
+                        <h2>Quick Start Guide</h2>
+                        
+                        <h3>1. Download Your First Model</h3>
+                        <p>Open the app and tap the "Models" tab. Browse our curated collection and download a model that interests you.</p>
+                        
+                        <h3>2. Try AI Chat</h3>
+                        <p>Navigate to the "Chat" tab and start a conversation with your downloaded model.</p>
+                        
+                        <h3>3. Explore Other Features</h3>
+                        <p>Try asking questions about images, transcribing audio, or experimenting with prompts in the Prompt Lab.</p>
+                    </section>
+
+                    <section id="chat-features" class="doc-section">
+                        <h2>AI Chat Features</h2>
+                        
+                        <p>The AI Chat feature allows you to have multi-turn conversations with language models running entirely on your device.</p>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h4>Multi-Turn Conversations</h4>
+                                <p>Maintain context across multiple messages for natural, flowing dialogues.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4>Real-Time Streaming</h4>
+                                <p>Watch responses generate in real-time as the model processes your input.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4>Conversation History</h4>
+                                <p>Access and continue previous conversations from the chat history.</p>
+                            </div>
+                        </div>
+
+                        <h3>Using AI Chat</h3>
+                        <ol class="step-list">
+                            <li>Select a language model from the model manager</li>
+                            <li>Type your message in the chat input field</li>
+                            <li>Tap send to receive the model's response</li>
+                            <li>Continue the conversation with follow-up questions</li>
+                        </ol>
+                    </section>
+
+                    <section id="image-features" class="doc-section">
+                        <h2>Ask Image Features</h2>
+                        
+                        <p>Ask Image allows you to upload images and ask questions about them using computer vision models.</p>
+                        
+                        <h3>Supported Image Formats</h3>
+                        <ul>
+                            <li>JPEG (.jpg, .jpeg)</li>
+                            <li>PNG (.png)</li>
+                            <li>WebP (.webp)</li>
+                            <li>BMP (.bmp)</li>
+                        </ul>
+
+                        <h3>Common Use Cases</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h4>Object Recognition</h4>
+                                <p>Identify objects, people, and scenes in your images.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4>Visual Q&A</h4>
+                                <p>Ask specific questions about image content.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4>Image Description</h4>
+                                <p>Generate detailed descriptions of image contents.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="audio-features" class="doc-section">
+                        <h2>Audio Scribe Features</h2>
+                        
+                        <p>Audio Scribe provides speech-to-text and translation capabilities using on-device audio processing.</p>
+                        
+                        <h3>Supported Audio Formats</h3>
+                        <ul>
+                            <li>MP3 (.mp3)</li>
+                            <li>WAV (.wav)</li>
+                            <li>M4A (.m4a)</li>
+                            <li>FLAC (.flac)</li>
+                        </ul>
+
+                        <h3>Features</h3>
+                        <ul>
+                            <li>Real-time speech recognition</li>
+                            <li>Multi-language support</li>
+                            <li>Translation capabilities</li>
+                            <li>Speaker identification</li>
+                            <li>Timestamp generation</li>
+                        </ul>
+                    </section>
+
+                    <section id="prompt-lab" class="doc-section">
+                        <h2>Prompt Lab Features</h2>
+                        
+                        <p>Prompt Lab is a versatile workspace for single-turn AI interactions and text processing tasks.</p>
+                        
+                        <h3>Available Templates</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h4>Text Summarization</h4>
+                                <p>Condense long documents into key points.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4>Code Generation</h4>
+                                <p>Generate code in various programming languages.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4>Content Rewriting</h4>
+                                <p>Rephrase and improve existing text.</p>
+                            </div>
+                        </div>
+
+                        <h3>Custom Prompts</h3>
+                        <p>Create your own prompts for specific tasks using our flexible prompt engineering interface.</p>
+                    </section>
+
+                    <section id="custom-models" class="doc-section">
+                        <h2>Custom Models</h2>
+                        
+                        <div class="alert alert-warning">
+                            <strong>Advanced Feature:</strong> Custom model integration requires technical knowledge of machine learning model formats.
+                        </div>
+
+                        <h3>Supported Model Formats</h3>
+                        <ul>
+                            <li>LiteRT (.tflite)</li>
+                            <li>LiteRT Language Models (.litermlm)</li>
+                            <li>MediaPipe Tasks (.task)</li>
+                        </ul>
+
+                        <h3>Importing Custom Models</h3>
+                        <ol class="step-list">
+                            <li>Ensure your model is in a supported format</li>
+                            <li>Open the Model Manager in the app</li>
+                            <li>Tap "Import Custom Model"</li>
+                            <li>Select your model file from device storage</li>
+                            <li>Configure model settings and metadata</li>
+                            <li>Test the model with sample inputs</li>
+                        </ol>
+
+                        <h3>Model Optimization Tips</h3>
+                        <ul>
+                            <li>Use quantization to reduce model size</li>
+                            <li>Optimize for mobile inference when training</li>
+                            <li>Test model performance on target devices</li>
+                            <li>Consider model pruning for faster inference</li>
+                        </ul>
+                    </section>
+
+                    <section id="troubleshooting" class="doc-section">
+                        <h2>Troubleshooting</h2>
+                        
+                        <h3>Common Issues</h3>
+                        
+                        <h4>Model Download Fails</h4>
+                        <ul>
+                            <li>Check your internet connection</li>
+                            <li>Ensure sufficient storage space</li>
+                            <li>Try downloading over WiFi instead of mobile data</li>
+                            <li>Restart the app and try again</li>
+                        </ul>
+
+                        <h4>Model Inference is Slow</h4>
+                        <ul>
+                            <li>Close other apps to free up RAM</li>
+                            <li>Try a smaller model</li>
+                            <li>Check if your device meets recommended requirements</li>
+                            <li>Ensure your device is not overheating</li>
+                        </ul>
+
+                        <h4>App Crashes</h4>
+                        <ul>
+                            <li>Clear app cache and data</li>
+                            <li>Restart your device</li>
+                            <li>Update to the latest app version</li>
+                            <li>Report the issue with device details</li>
+                        </ul>
+                    </section>
+
+                    <section id="api-reference" class="doc-section">
+                        <h2>API Reference</h2>
+                        
+                        <p>For developers looking to integrate with Google AI Edge Gallery programmatically.</p>
+                        
+                        <h3>Model Manager API</h3>
+                        <div class="code-block">
+<pre><code>// List available models
+ModelManager.getModels().then(models => {
+    console.log('Available models:', models);
+});
+
+// Download a model
+ModelManager.downloadModel(modelId).then(progress => {
+    console.log('Download progress:', progress);
+});
+
+// Load a model for inference
+ModelManager.loadModel(modelId).then(model => {
+    console.log('Model loaded:', model);
+});</code></pre>
+                        </div>
+
+                        <h3>Inference API</h3>
+                        <div class="code-block">
+<pre><code>// Text generation
+Inference.generateText(model, prompt).then(response => {
+    console.log('Generated text:', response);
+});
+
+// Image analysis
+Inference.analyzeImage(model, imageData).then(results => {
+    console.log('Analysis results:', results);
+});
+
+// Audio transcription
+Inference.transcribeAudio(model, audioData).then(transcript => {
+    console.log('Transcript:', transcript);
+});</code></pre>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Google AI Edge Gallery</h3>
+                    <p>Explore, Experience, and Evaluate the Future of On-Device Generative AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="download.html">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="docs.html">Documentation</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="community.html">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="license.html">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Google AI Edge Gallery. Licensed under Apache License 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.docs-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    // Update active state
+                    document.querySelectorAll('.docs-nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll to target
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active nav item on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.doc-section');
+            const navLinks = document.querySelectorAll('.docs-nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
