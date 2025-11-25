@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.util.Log
 import android.util.Size
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -213,7 +214,7 @@ private suspend fun startCamera(
     cameraProvider.unbindAll()
     cameraProvider.bindToLifecycle(lifecycleOwner, cameraSelector, imageAnalysis)
   } catch (exc: Exception) {
-    // todo: Handle exceptions (e.g., camera initialization failure)
+    Log.e("AGLiveCameraView", "Failed to initialize camera: ${exc.message}", exc)
   }
   return cameraProvider
 }

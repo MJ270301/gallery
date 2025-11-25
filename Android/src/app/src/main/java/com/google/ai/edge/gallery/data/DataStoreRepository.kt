@@ -25,7 +25,14 @@ import com.google.ai.edge.gallery.proto.UserData
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
-// TODO(b/423700720): Change to async (suspend) functions
+/**
+ * Repository for managing app data using Proto DataStore.
+ * 
+ * Note: Currently uses runBlocking for synchronous operations to maintain compatibility
+ * with the existing codebase. In a future refactor, these could be converted to suspend
+ * functions to enable better async/await patterns and improved performance. When converting,
+ * ensure to update all call sites to use coroutines properly (e.g., viewModelScope.launch).
+ */
 interface DataStoreRepository {
   fun saveTextInputHistory(history: List<String>)
 

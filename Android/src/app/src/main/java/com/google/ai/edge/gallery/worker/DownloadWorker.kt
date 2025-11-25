@@ -123,7 +123,9 @@ class DownloadWorker(context: Context, params: WorkerParameters) :
           Log.d(TAG, "About to download: $allFiles")
 
           // Download them in sequence.
-          // TODO: maybe consider downloading them in parallel.
+          // Note: Sequential download is simpler and more reliable. Parallel download could be
+          // considered for performance optimization in future, but would require coordinating
+          // progress updates, error handling, and download resumption across multiple streams.
           var downloadedBytes = 0L
           val bytesReadSizeBuffer: MutableList<Long> = mutableListOf()
           val bytesReadLatencyBuffer: MutableList<Long> = mutableListOf()
