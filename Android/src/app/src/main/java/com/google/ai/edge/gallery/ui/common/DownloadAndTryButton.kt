@@ -74,6 +74,8 @@ import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.ModelDownloadStatus
 import com.google.ai.edge.gallery.data.ModelDownloadStatusType
 import com.google.ai.edge.gallery.data.Task
+import com.google.ai.edge.gallery.ui.common.AnimatedClickEffect
+import com.google.ai.edge.gallery.ui.common.emissiveGlow
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
 import com.google.ai.edge.gallery.ui.modelmanager.TokenRequestResultType
 import com.google.ai.edge.gallery.ui.modelmanager.TokenStatus
@@ -327,22 +329,10 @@ fun DownloadAndTryButton(
     if (!compact) {
       buttonModifier = buttonModifier.fillMaxWidth()
     }
-    Button(
-      modifier = buttonModifier,
-      colors =
-        ButtonDefaults.buttonColors(
-          containerColor =
-            if (
-              (!downloadSucceeded || !canShowTryIt) &&
-                model.localFileRelativeDirPathOverride.isEmpty()
-            )
-              MaterialTheme.colorScheme.surfaceContainer
-            else getTaskBgGradientColors(task = task)[1]
-        ),
-      contentPadding = PaddingValues(horizontal = 12.dp),
+    AnimatedClickEffect(
       onClick = {
         if (!enabled || checkingToken) {
-          return@Button
+          return@AnimatedClickEffect
         }
 
         if (isMemoryLow(context = context, model = model)) {
@@ -351,7 +341,41 @@ fun DownloadAndTryButton(
           handleClickButton()
         }
       },
+      modifier = buttonModifier
+        .emissiveGlow(
+          color = if (downloadSucceeded && canShowTryIt) 
+            getTaskBgGradientColors(task = task)[1]
+          else 
+            MaterialTheme.colorScheme.primary,
+          glowRadius = 14f,
+          enabled = enabled && !checkingToken
+        )
     ) {
+      Button(
+        modifier = Modifier,
+        colors =
+          ButtonDefaults.buttonColors(
+            containerColor =
+              if (
+                (!downloadSucceeded || !canShowTryIt) &&
+                  model.localFileRelativeDirPathOverride.isEmpty()
+              )
+                MaterialTheme.colorScheme.surfaceContainer
+              else getTaskBgGradientColors(task = task)[1]
+          ),
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        onClick = {
+          if (!enabled || checkingToken) {
+            return@Button
+          }
+
+          if (isMemoryLow(context = context, model = model)) {
+            showMemoryWarning = true
+          } else {
+            handleClickButton()
+          }
+        },
+      ) {
       val textColor =
         if (!downloadSucceeded && model.localFileRelativeDirPathOverride.isEmpty())
           MaterialTheme.colorScheme.onSurface
@@ -383,6 +407,7 @@ fun DownloadAndTryButton(
           }
         }
       }
+    }
     }
   }
   // Download progress.
