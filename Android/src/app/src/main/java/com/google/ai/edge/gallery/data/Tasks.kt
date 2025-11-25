@@ -118,3 +118,12 @@ private val allBuiltInTaskIds: Set<String> =
 fun isBuiltInTask(id: String): Boolean {
   return allBuiltInTaskIds.contains(id)
 }
+
+fun Task.addOrReplaceImportedModel(model: Model) {
+  val existingIndex = this.models.indexOfFirst { it.name == model.name && it.imported }
+  if (existingIndex >= 0) {
+    this.models[existingIndex] = model
+  } else {
+    this.models.add(model)
+  }
+}

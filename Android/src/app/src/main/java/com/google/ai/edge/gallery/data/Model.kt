@@ -218,7 +218,13 @@ data class Model(
   var normalizedName: String = "",
   var instance: Any? = null,
   var initializing: Boolean = false,
-  // TODO(jingjin): use a "queue" system to manage model init and cleanup.
+  /**
+   * Flag to indicate that the model should be cleaned up after initialization completes.
+   * This is used when a cleanup request is made while the model is still initializing.
+   * The cleanup will be deferred until initialization finishes to avoid race conditions.
+   * In future, this mechanism could be replaced with a proper queue system to manage
+   * model initialization and cleanup operations more robustly.
+   */
   var cleanUpAfterInit: Boolean = false,
   var configValues: Map<String, Any> = mapOf(),
   var totalBytes: Long = 0L,

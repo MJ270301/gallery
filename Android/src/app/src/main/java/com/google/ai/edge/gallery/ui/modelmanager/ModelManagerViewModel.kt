@@ -40,6 +40,7 @@ import com.google.ai.edge.gallery.data.ModelDownloadStatus
 import com.google.ai.edge.gallery.data.ModelDownloadStatusType
 import com.google.ai.edge.gallery.data.TMP_FILE_EXT
 import com.google.ai.edge.gallery.data.Task
+import com.google.ai.edge.gallery.data.addOrReplaceImportedModel
 import com.google.ai.edge.gallery.data.createLlmChatConfigs
 import com.google.ai.edge.gallery.proto.AccessTokenData
 import com.google.ai.edge.gallery.proto.ImportedModel
@@ -67,6 +68,13 @@ private const val TAG = "AGModelManagerViewModel"
 private const val TEXT_INPUT_HISTORY_MAX_SIZE = 50
 private const val MODEL_ALLOWLIST_FILENAME = "model_allowlist.json"
 private const val MODEL_ALLOWLIST_TEST_FILENAME = "model_allowlist_test.json"
+private val ALLOWLIST_BACKED_TASK_IDS =
+  setOf(
+    BuiltInTaskId.LLM_CHAT,
+    BuiltInTaskId.LLM_PROMPT_LAB,
+    BuiltInTaskId.LLM_ASK_IMAGE,
+    BuiltInTaskId.LLM_ASK_AUDIO,
+  )
 
 data class ModelInitializationStatus(
   val status: ModelInitializationStatusType,
@@ -463,20 +471,13 @@ constructor(
     // Create model.
     val model = createModelFromImportedModelInfo(info = info)
 
-    for (task in
-      getTasksByIds(
-        ids =
-          setOf(
-            BuiltInTaskId.LLM_CHAT,
-            BuiltInTaskId.LLM_ASK_IMAGE,
-            BuiltInTaskId.LLM_ASK_AUDIO,
-            BuiltInTaskId.LLM_PROMPT_LAB,
-          )
-      )) {
-      // Remove duplicated imported model if existed.
+    // Add model to relevant tasks, preventing duplicates
+    for (task in getTasksByIds(ids = ALLOWLIST_BACKED_TASK_IDS)) {
+      // Remove duplicated imported model if it exists.
+      // This prevents duplicate models in the UI when a model is re-imported.
       val modelIndex = task.models.indexOfFirst { info.fileName == it.name && it.imported }
       if (modelIndex >= 0) {
-        Log.d(TAG, "duplicated imported model found in task. Removing it first")
+        Log.d(TAG, "Duplicate imported model '${info.fileName}' found in task '${task.id}'. Removing previous instance.")
         task.models.removeAt(modelIndex)
       }
       if (
@@ -510,11 +511,11 @@ constructor(
       )
     }
 
-    // Add to data store.
+    // Add to data store, preventing duplicates.
     val importedModels = dataStoreRepository.readImportedModels().toMutableList()
     val importedModelIndex = importedModels.indexOfFirst { info.fileName == it.fileName }
     if (importedModelIndex >= 0) {
-      Log.d(TAG, "duplicated imported model found in data store. Removing it first")
+      Log.d(TAG, "Duplicate imported model '${info.fileName}' found in data store. Removing previous instance.")
       importedModels.removeAt(importedModelIndex)
     }
     importedModels.add(info)
@@ -730,13 +731,20 @@ constructor(
 
         // Convert models in the allowlist.
         val curTasks = customTasks.map { it.task }
+        clearAllowlistBackedModels(curTasks)
+        val processedModelNames = mutableSetOf<String>()
         for (allowedModel in modelAllowlist.models) {
           if (allowedModel.disabled == true) {
             continue
           }
 
+          if (!processedModelNames.add(allowedModel.name)) {
+            Log.w(TAG, "Duplicate model '${allowedModel.name}' detected in allowlist. Skipping.")
+            continue
+          }
+
           val model = allowedModel.toModel()
-          for (taskType in allowedModel.taskTypes) {
+          for (taskType in allowedModel.taskTypes.distinct()) {
             val task = curTasks.find { it.id == taskType }
             task?.models?.add(model)
           }
@@ -758,6 +766,19 @@ constructor(
 
   fun setAppInForeground(foreground: Boolean) {
     lifecycleProvider.isAppInForeground = foreground
+  }
+
+  private fun clearAllowlistBackedModels(tasks: List<Task>) {
+    tasks.forEach { task ->
+      if (ALLOWLIST_BACKED_TASK_IDS.contains(task.id)) {
+        val originalSize = task.models.size
+        task.models.removeAll { model -> !model.imported }
+        val removedCount = originalSize - task.models.size
+        if (removedCount > 0) {
+          Log.d(TAG, "Cleared $removedCount non-imported model(s) from task '${task.id}'")
+        }
+      }
+    }
   }
 
   private fun saveModelAllowlistToDisk(modelAllowlistContent: String) {
@@ -838,13 +859,13 @@ constructor(
       val model = createModelFromImportedModelInfo(info = importedModel)
 
       // Add to task.
-      tasks.get(key = BuiltInTaskId.LLM_CHAT)?.models?.add(model)
-      tasks.get(key = BuiltInTaskId.LLM_PROMPT_LAB)?.models?.add(model)
+      tasks.get(key = BuiltInTaskId.LLM_CHAT)?.addOrReplaceImportedModel(model)
+      tasks.get(key = BuiltInTaskId.LLM_PROMPT_LAB)?.addOrReplaceImportedModel(model)
       if (model.llmSupportImage) {
-        tasks.get(key = BuiltInTaskId.LLM_ASK_IMAGE)?.models?.add(model)
+        tasks.get(key = BuiltInTaskId.LLM_ASK_IMAGE)?.addOrReplaceImportedModel(model)
       }
       if (model.llmSupportAudio) {
-        tasks.get(key = BuiltInTaskId.LLM_ASK_AUDIO)?.models?.add(model)
+        tasks.get(key = BuiltInTaskId.LLM_ASK_AUDIO)?.addOrReplaceImportedModel(model)
       }
 
       // Update status.
