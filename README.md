@@ -30,9 +30,19 @@ For users without Google Play access, install the apk from the [**latest release
 *   **🎙️ Audio Scribe:** Transcribe an uploaded or recorded audio clip into text or translate it into another language.
 *   **✍️ Prompt Lab:** Summarize, rewrite, generate code, or use freeform prompts to explore single-turn LLM use cases.
 *   **💬 AI Chat:** Engage in multi-turn conversations.
+*   **🦸 Ultra-Realistic Hero Voices:** Launch a multi-agent voice stack that recreates blockbuster humor so even novice creators can improvise like their favorite heroes and superstars.
 *   **📊 Performance Insights:** Real-time benchmarks (TTFT, decode speed, latency).
 *   **🧩 Bring Your Own Model:** Test your local LiteRT `.litermlm` models.
 *   **🔗 Developer Resources:** Quick links to model cards and source code.
+
+## 🦸 Ultra-Realistic Hero Voice Showcase
+
+A new "voice troupe" section spotlights agent-orchestrated characters that keep the same humor fans know from movies and series. Director, Improv Coach, and Foley Artist agents team up so seasoned creators and novices alike can riff with ultra-realistic timing, breaths, cape rustles, and crowd reactions.
+
+* **Quippy Tech Guardian** – Armored genius hero with caffeine-dry sarcasm and servo-tight comedic pauses. *Novice boost: Timing Coach Agent highlights punchline beats before you speak.*
+* **Mythic Trickster Regent** – Regal sorcerer who slips between baritone gravitas and mischievous whispers. *Novice boost: Story Weaver Agent threads callbacks so you never lose the joke.*
+* **Cosmic Outlaw Captain** – Mixtape-loving space icon delivering deadpan jabs over starship clangs. *Novice boost: Crowd Control Agent injects laugh cues so you know when to pause.*
+* **Starlight Superstar Sentinel** – Red-carpet legend who flirts with the fourth wall and the paparazzi. *Novice boost: Spotlight Agent balances gain and reverb so newcomers still sound blockbuster-ready.*
 
 ## 🏁 Get Started in Minutes!
 
