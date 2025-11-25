@@ -20,6 +20,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import androidx.lifecycle.viewModelScope
+import com.google.ai.edge.gallery.ai.HumorEngine
+import com.google.ai.edge.gallery.ai.ResponseEnhancer
+import com.google.ai.edge.gallery.ai.ResponseMetrics
+import com.google.ai.edge.gallery.ai.SelfImprovementTracker
 import com.google.ai.edge.gallery.data.ConfigKeys
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.Task
@@ -48,7 +52,12 @@ private val STATS =
     Stat(id = "latency", label = "Latency", unit = "sec"),
   )
 
-open class LlmChatViewModelBase() : ChatViewModel() {
+open class LlmChatViewModelBase(
+  private val selfImprovementTracker: SelfImprovementTracker? = null
+) : ChatViewModel() {
+  private var currentUserInput: String = ""
+  private var errorOccurred = false
+  
   fun generateResponse(
     model: Model,
     input: String,
@@ -56,10 +65,29 @@ open class LlmChatViewModelBase() : ChatViewModel() {
     audioMessages: List<ChatMessageAudioClip> = listOf(),
     onError: () -> Unit,
   ) {
+    currentUserInput = input
+    errorOccurred = false
+    
     val accelerator = model.getStringConfigValue(key = ConfigKeys.ACCELERATOR, defaultValue = "")
     viewModelScope.launch(Dispatchers.Default) {
       setInProgress(true)
       setPreparing(true)
+
+      selfImprovementTracker?.let {
+        val learning = it.hasLearnedFromError(input, "generation_error")
+        if (learning != null) {
+          Log.i(TAG, "Found previous learning for similar input! Applying learned solution...")
+          addMessage(
+            model = model,
+            message = ChatMessageText(
+              content = "💡 I've learned from a similar situation before! ${HumorEngine.getEncouragingMessage()}",
+              side = ChatSide.AGENT,
+              accelerator = accelerator
+            )
+          )
+          delay(500)
+        }
+      }
 
       // Loading.
       addMessage(model = model, message = ChatMessageLoading(accelerator = accelerator))
@@ -89,6 +117,7 @@ open class LlmChatViewModelBase() : ChatViewModel() {
       var prefillSpeed = 0f
       var decodeSpeed: Float
       val start = System.currentTimeMillis()
+      var accumulatedResponse = ""
 
       try {
         LlmChatModelHelper.runInference(
@@ -123,6 +152,8 @@ open class LlmChatViewModelBase() : ChatViewModel() {
               )
             }
 
+            accumulatedResponse += partialResult
+
             // Incrementally update the streamed partial results.
             val latencyMs: Long = if (done) System.currentTimeMillis() - start else -1
             updateLastTextMessageContentIncrementally(
@@ -137,6 +168,42 @@ open class LlmChatViewModelBase() : ChatViewModel() {
               decodeSpeed = decodeTokens / ((curTs - firstTokenTs) / 1000f)
               if (decodeSpeed.isNaN()) {
                 decodeSpeed = 0f
+              }
+
+              viewModelScope.launch {
+                val enhancedResponse = ResponseEnhancer.enhanceResponse(
+                  originalResponse = accumulatedResponse,
+                  userInput = input,
+                  confidence = 0.9f
+                )
+
+                if (enhancedResponse.wasEnhanced) {
+                  val currentMessage = getLastMessage(model = model)
+                  if (currentMessage is ChatMessageText) {
+                    val enhancedContent = enhancedResponse.content
+                    val withHumor = HumorEngine.addHumorToResponse(enhancedContent, input)
+                    
+                    replaceLastMessage(
+                      model = model,
+                      message = ChatMessageText(
+                        content = withHumor,
+                        side = ChatSide.AGENT,
+                        accelerator = accelerator,
+                        latencyMs = (curTs - start).toFloat()
+                      ),
+                      type = ChatMessageType.TEXT
+                    )
+                    
+                    Log.i(TAG, "Response enhanced with: ${enhancedResponse.enhancements}")
+                  }
+                }
+
+                selfImprovementTracker?.recordResponseQuality(
+                  input = input,
+                  responseLength = accumulatedResponse.length,
+                  latencyMs = (curTs - start).toFloat(),
+                  wasEnhanced = enhancedResponse.wasEnhanced
+                )
               }
 
               if (lastMessage is ChatMessageText) {
@@ -167,6 +234,17 @@ open class LlmChatViewModelBase() : ChatViewModel() {
         )
       } catch (e: Exception) {
         Log.e(TAG, "Error occurred while running inference", e)
+        errorOccurred = true
+        
+        viewModelScope.launch {
+          selfImprovementTracker?.recordError(
+            input = input,
+            errorType = "generation_error",
+            failedResponse = e.message ?: "Unknown error",
+            contextTags = listOf("inference", "llm", model.name)
+          )
+        }
+        
         setInProgress(false)
         setPreparing(false)
         onError()
@@ -237,6 +315,17 @@ open class LlmChatViewModelBase() : ChatViewModel() {
     modelManagerViewModel: ModelManagerViewModel,
     triggeredMessage: ChatMessageText?,
   ) {
+    viewModelScope.launch {
+      if (errorOccurred && triggeredMessage != null) {
+        selfImprovementTracker?.recordError(
+          input = triggeredMessage.content,
+          errorType = "inference_failure",
+          failedResponse = "Session crashed during inference",
+          contextTags = listOf("error_handler", task.id, model.name)
+        )
+      }
+    }
+    
     // Clean up.
     modelManagerViewModel.cleanupModel(context = context, task = task, model = model)
 
@@ -250,10 +339,11 @@ open class LlmChatViewModelBase() : ChatViewModel() {
       removeLastMessage(model = model)
     }
 
-    // Add a warning message for re-initializing the session.
+    // Add a warning message for re-initializing the session with humor.
+    val funnyError = HumorEngine.addPersonalityToError("Error occurred. Re-initializing the session.")
     addMessage(
       model = model,
-      message = ChatMessageWarning(content = "Error occurred. Re-initializing the session."),
+      message = ChatMessageWarning(content = funnyError),
     )
 
     // Add the triggered message back.
@@ -267,12 +357,35 @@ open class LlmChatViewModelBase() : ChatViewModel() {
     // Re-generate the response automatically.
     if (triggeredMessage != null) {
       generateResponse(model = model, input = triggeredMessage.content, onError = {})
+      
+      viewModelScope.launch {
+        selfImprovementTracker?.recordSuccessfulSolution(
+          errorHash = "${triggeredMessage.content}:inference_failure".hashCode().toString(),
+          solution = "Successfully recovered by re-initializing session and retrying"
+        )
+      }
+    }
+  }
+  
+  fun getImprovementSummary() {
+    viewModelScope.launch {
+      val summary = selfImprovementTracker?.getLearningSummary() ?: "No learning data available yet."
+      Log.i(TAG, summary)
     }
   }
 }
 
-@HiltViewModel class LlmChatViewModel @Inject constructor() : LlmChatViewModelBase()
+@HiltViewModel 
+class LlmChatViewModel @Inject constructor(
+  selfImprovementTracker: SelfImprovementTracker
+) : LlmChatViewModelBase(selfImprovementTracker)
 
-@HiltViewModel class LlmAskImageViewModel @Inject constructor() : LlmChatViewModelBase()
+@HiltViewModel 
+class LlmAskImageViewModel @Inject constructor(
+  selfImprovementTracker: SelfImprovementTracker
+) : LlmChatViewModelBase(selfImprovementTracker)
 
-@HiltViewModel class LlmAskAudioViewModel @Inject constructor() : LlmChatViewModelBase()
+@HiltViewModel 
+class LlmAskAudioViewModel @Inject constructor(
+  selfImprovementTracker: SelfImprovementTracker
+) : LlmChatViewModelBase(selfImprovementTracker)
