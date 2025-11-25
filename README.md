@@ -26,6 +26,11 @@ For users without Google Play access, install the apk from the [**latest release
 
 *   **📱 Run Locally, Fully Offline:** Experience the magic of GenAI without an internet connection. All processing happens directly on your device.
 *   **🤖 Choose Your Model:** Easily switch between different models from Hugging Face and compare their performance.
+*   **🔍 Enhanced Search:** Find models quickly with powerful search functionality that searches through model names and descriptions.
+*   **🎨 Dynamic Theming:** Enjoy Material You dynamic colors on Android 12+ devices with automatic theme switching.
+*   **📊 Model Comparison:** Compare multiple AI models side-by-side with comprehensive performance benchmarks.
+*   **🚀 Performance Monitoring:** Real-time performance tracking with detailed metrics and insights.
+*   **🧠 Smart Onboarding:** Guided introduction to help new users get started quickly.
 *   **🖼️ Ask Image:** Upload images and ask questions about them. Get descriptions, solve problems, or identify objects.
 *   **🎙️ Audio Scribe:** Transcribe an uploaded or recorded audio clip into text or translate it into another language.
 *   **✍️ Prompt Lab:** Summarize, rewrite, generate code, or use freeform prompts to explore single-turn LLM use cases.
@@ -33,6 +38,8 @@ For users without Google Play access, install the apk from the [**latest release
 *   **📊 Performance Insights:** Real-time benchmarks (TTFT, decode speed, latency).
 *   **🧩 Bring Your Own Model:** Test your local LiteRT `.litermlm` models.
 *   **🔗 Developer Resources:** Quick links to model cards and source code.
+*   **🔐 Enhanced Security:** Biometric authentication and improved privacy controls.
+*   **📱 Modern UI:** Enhanced user experience with improved navigation and animations.
 
 ## 🏁 Get Started in Minutes!
 
@@ -48,6 +55,43 @@ For users without Google Play access, install the apk from the [**latest release
 *   **LiteRT:** Lightweight runtime for optimized model execution.
 *   **LLM Inference API:** Powering on-device Large Language Models.
 *   **Hugging Face Integration:** For model discovery and download.
+*   **Modern Android Stack:** Built with Jetpack Compose, Material 3, Kotlin Coroutines, and Hilt.
+*   **Advanced Performance Tools:** Comprehensive monitoring and benchmarking capabilities.
+*   **Enhanced Security:** Biometric authentication and secure data storage.
+
+## 🆕 What's New in Enhanced Version
+
+### 🎨 UI/UX Improvements
+- **Dynamic Color Support:** Automatic theme colors based on system wallpaper (Android 12+)
+- **Enhanced Navigation:** Improved bottom navigation with floating design
+- **Smart Onboarding:** Guided introduction for first-time users
+- **Animated Splash Screen:** Smooth animations and loading states
+- **Advanced Search:** Real-time model search with filtering
+
+### 🚀 Performance & Monitoring
+- **Performance Monitor:** Comprehensive tracking of app performance metrics
+- **Memory Monitoring:** Real-time memory usage tracking and optimization
+- **Model Comparison:** Side-by-side model performance analysis
+- **Benchmark Tools:** Detailed performance metrics for AI models
+- **Error Handling:** Advanced error logging and crash reporting
+
+### 🔒 Security & Privacy
+- **Biometric Authentication:** Secure access to sensitive features
+- **Enhanced Privacy Controls:** Granular privacy settings
+- **Secure Data Storage:** Encrypted storage for user data
+- **Permission Management:** Improved permission handling
+
+### 📱 Modern Features
+- **Material Design 3:** Latest design system implementation
+- **Adaptive Icons:** Dynamic app icons and shortcuts
+- **System Integration:** Better integration with Android system features
+- **Accessibility:** Improved support for accessibility services
+
+### 🛠️ Developer Tools
+- **Advanced Logging:** Comprehensive error handling and debugging tools
+- **Performance Analytics:** Detailed performance insights
+- **Memory Profiling:** Tools for memory optimization
+- **Testing Framework:** Enhanced testing capabilities
 
 ## ⌨️ Development
 

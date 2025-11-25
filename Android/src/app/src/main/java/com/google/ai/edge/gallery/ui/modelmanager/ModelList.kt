@@ -35,22 +35,33 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.google.ai.edge.gallery.R
@@ -75,6 +86,7 @@ private const val DEFAULT_ANIMATION_DURATION = 700
 private const val TASK_ICON_ANIMATION_DURATION = 1100
 
 /** The list of models in the model manager. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ModelList(
   task: Task,
@@ -83,9 +95,12 @@ fun ModelList(
   onModelClicked: (Model) -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  var searchQuery by remember { mutableStateOf("") }
+  val focusManager = LocalFocusManager.current
+  
   // This is just to update "models" list when task.updateTrigger is updated so that the UI can
   // be properly updated.
-  val models by
+  val allModels by
     remember(task) {
       derivedStateOf {
         val trigger = task.updateTrigger.value
@@ -96,7 +111,8 @@ fun ModelList(
         }
       }
     }
-  val importedModels by
+  
+  val allImportedModels by
     remember(task) {
       derivedStateOf {
         val trigger = task.updateTrigger.value
@@ -107,6 +123,33 @@ fun ModelList(
         }
       }
     }
+  
+  // Filter models based on search query
+  val models by remember(searchQuery, allModels) {
+    derivedStateOf {
+      if (searchQuery.isBlank()) {
+        allModels
+      } else {
+        allModels.filter { model ->
+          model.name.contains(searchQuery, ignoreCase = true) ||
+          model.description.contains(searchQuery, ignoreCase = true)
+        }
+      }
+    }
+  }
+  
+  val importedModels by remember(searchQuery, allImportedModels) {
+    derivedStateOf {
+      if (searchQuery.isBlank()) {
+        allImportedModels
+      } else {
+        allImportedModels.filter { model ->
+          model.name.contains(searchQuery, ignoreCase = true) ||
+          model.description.contains(searchQuery, ignoreCase = true)
+        }
+      }
+    }
+  }
 
   val listState = rememberLazyListState()
 
@@ -185,6 +228,49 @@ fun ModelList(
             modifier =
               Modifier.graphicsLayer {
                 alpha = descriptionProgress
+                translationY = 20f * (1f - descriptionProgress)
+              },
+          )
+        }
+      }
+
+      // Search bar
+      item(key = "searchBar") {
+        OutlinedTextField(
+          value = searchQuery,
+          onValueChange = { searchQuery = it },
+          placeholder = { Text("Search models...") },
+          leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = "Search") },
+          modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+              alpha = modelListProgress
+              translationY = 20f * (1f - modelListProgress)
+            },
+          colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+          ),
+          keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+          keyboardActions = KeyboardActions(
+            onSearch = { focusManager.clearFocus() }
+          ),
+          singleLine = true,
+        )
+      }
+
+      // Show search results count if searching
+      if (searchQuery.isNotBlank()) {
+        item(key = "searchResults") {
+          Text(
+            "Found ${models.size + importedModels.size} model(s) matching \"$searchQuery\"",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(vertical = 8.dp)
+          )
+        }
+      }
+
                 translationY = (CONTENT_ANIMATION_OFFSET * (1 - descriptionProgress)).toPx()
               },
           )
