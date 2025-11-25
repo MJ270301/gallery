@@ -7,6 +7,18 @@
 
 The Google AI Edge Gallery is an experimental app that puts the power of cutting-edge Generative AI models directly into your hands, running entirely on your Android *(available now)* and iOS *(coming soon)* devices. Dive into a world of creative and practical AI use cases, all running locally, without needing an internet connection once the model is loaded. Experiment with different models, chat, ask questions with images and audio clip, explore prompts, and more!
 
+## 🚀 Quick Links
+
+**📱 [Download from Google Play Store](https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery)**
+
+**📦 [Download Latest APK](https://github.com/google-ai-edge/gallery/releases/latest/)**
+
+**🌐 [Live Documentation](https://google-ai-edge.github.io/gallery/)**
+
+**⚡ [Quick Start Guide](QUICK_START.md)**
+
+---
+
 Install the app today from Google Play
 
 <a href='https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery'><img alt='Get it on Google Play' width="250" src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'/></a>
