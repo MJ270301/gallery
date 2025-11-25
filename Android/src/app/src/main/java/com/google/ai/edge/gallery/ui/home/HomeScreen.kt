@@ -370,6 +370,7 @@ fun HomeScreen(
               ) {
                 AppTitle()
                 IntroText()
+                HeroicVoiceShowcase()
               }
 
               // Tab header for categories.
@@ -652,6 +653,128 @@ private fun IntroText() {
       },
   )
 }
+
+@Composable
+private fun HeroicVoiceShowcase(modifier: Modifier = Modifier) {
+  val heroVoices =
+    remember {
+      listOf(
+        HeroVoiceProfile(
+          name = "Quippy Tech Guardian",
+          persona = "Armored genius hero who weaponizes caffeine-dry sarcasm.",
+          humorBeat =
+            "Keeps the rapid-fire micro-pauses, servo chirps, and gadget foley that made the blockbuster billionaire irresistible.",
+          noviceAssist =
+            "Novice assist: Timing Coach Agent floats highlight beats so you always know where to drop the punchline.",
+        ),
+        HeroVoiceProfile(
+          name = "Mythic Trickster Regent",
+          persona = "Silver-tongued sorcerer with regal bravado and mischievous asides.",
+          humorBeat =
+            "Slides from royal baritone to conspiratorial whisper, mirroring the streaming saga's improv energy.",
+          noviceAssist =
+            "Novice assist: Story Weaver Agent autocompletes callbacks so first-time performers never lose the bit.",
+        ),
+        HeroVoiceProfile(
+          name = "Cosmic Outlaw Captain",
+          persona = "Mixtape-loving space hero who treats chaos like a stage.",
+          humorBeat =
+            "Deadpan jabs land between boot scuffs on starship metal and distant crowd reactions, just like the cult films.",
+          noviceAssist =
+            "Novice assist: Crowd Control Agent adds laugh-track cues that signal when to pause for effect.",
+        ),
+        HeroVoiceProfile(
+          name = "Starlight Superstar Sentinel",
+          persona = "Red-carpet guardian who flirts shamelessly with the fourth wall.",
+          humorBeat =
+            "Delivers paparazzi-ready quips with cinematic breaths and cape flourishes so every improv feels premiere-ready.",
+          noviceAssist =
+            "Novice assist: Spotlight Agent balances gain, reverb, and smile formants so newcomers still sound ultra-realistic.",
+        ),
+      )
+    }
+
+  val progress =
+    rememberDelayedAnimationProgress(
+      initialDelay = TITLE_SECOND_LINE_ANIMATION_START + 120,
+      animationDurationMs = CONTENT_COMPOSABLES_ANIMATION_DURATION,
+      animationLabel = "hero voice showcase",
+    )
+
+  Column(
+    modifier =
+      modifier
+        .fillMaxWidth()
+        .graphicsLayer {
+          alpha = progress
+          translationY = (CONTENT_COMPOSABLES_OFFSET_Y.dp * (1 - progress)).toPx()
+        },
+    verticalArrangement = Arrangement.spacedBy(16.dp),
+  ) {
+    Text(
+      text = "Ultra-realistic Hero Voice Showcase",
+      style = MaterialTheme.typography.titleLarge,
+      color = MaterialTheme.colorScheme.onSurface,
+    )
+    Text(
+      text =
+        "A trio of coordinating agents — Director, Improv Coach, and Foley Artist — keeps every hero, superstar, and icon grounded in the humor that made them famous in movies and series. Flip on Novice Mode whenever you want those agents to seed extra jokes while you focus on delivery.",
+      style = MaterialTheme.typography.bodyMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+      heroVoices.forEach { profile ->
+        Card(
+          modifier = Modifier.fillMaxWidth(),
+          shape = RoundedCornerShape(24.dp),
+          colors =
+            CardDefaults.cardColors(
+              containerColor = MaterialTheme.customColors.taskCardBgColor,
+            ),
+        ) {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Text(
+              text = profile.name,
+              style = MaterialTheme.typography.titleMedium,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              text = profile.persona,
+              style = MaterialTheme.typography.labelLarge,
+              color = MaterialTheme.colorScheme.secondary,
+            )
+            Text(
+              text = profile.humorBeat,
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              text = profile.noviceAssist,
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        }
+      }
+    }
+    Text(
+      text =
+        "Every profile layers hyper-realistic breaths, cape rustles, and audience reactions so even brand-new creators can riff with blockbuster-level humor.",
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+  }
+}
+
+private data class HeroVoiceProfile(
+  val name: String,
+  val persona: String,
+  val humorBeat: String,
+  val noviceAssist: String,
+)
 
 @Composable
 private fun CategoryTabHeader(
