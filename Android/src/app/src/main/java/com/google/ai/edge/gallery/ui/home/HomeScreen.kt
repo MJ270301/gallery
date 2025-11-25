@@ -112,10 +112,17 @@ import com.google.ai.edge.gallery.data.CategoryInfo
 import com.google.ai.edge.gallery.data.Task
 import com.google.ai.edge.gallery.firebaseAnalytics
 import com.google.ai.edge.gallery.proto.ImportedModel
+import com.google.ai.edge.gallery.ui.common.AnimatedClickEffect
+import com.google.ai.edge.gallery.ui.common.NeuralNetworkBackground
 import com.google.ai.edge.gallery.ui.common.RevealingText
 import com.google.ai.edge.gallery.ui.common.SwipingText
 import com.google.ai.edge.gallery.ui.common.TaskIcon
+import com.google.ai.edge.gallery.ui.common.depth3DTransform
+import com.google.ai.edge.gallery.ui.common.emissiveGlow
+import com.google.ai.edge.gallery.ui.common.neuralRipple
+import com.google.ai.edge.gallery.ui.common.organicPulse
 import com.google.ai.edge.gallery.ui.common.rememberDelayedAnimationProgress
+import com.google.ai.edge.gallery.ui.common.shimmeringBorder
 import com.google.ai.edge.gallery.ui.common.tos.TosDialog
 import com.google.ai.edge.gallery.ui.common.tos.TosViewModel
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
@@ -340,13 +347,23 @@ fun HomeScreen(
           }
         },
         floatingActionButton = {
-          // A floating action button to show "import model" bottom sheet.
-          SmallFloatingActionButton(
+          AnimatedClickEffect(
             onClick = { showImportModelSheet = true },
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier
+              .organicPulse(enabled = true, minScale = 0.96f, maxScale = 1.04f)
+              .emissiveGlow(
+                color = MaterialTheme.colorScheme.primary,
+                glowRadius = 16f,
+                enabled = true
+              )
           ) {
-            Icon(Icons.Filled.Add, "")
+            SmallFloatingActionButton(
+              onClick = { showImportModelSheet = true },
+              containerColor = MaterialTheme.colorScheme.secondaryContainer,
+              contentColor = MaterialTheme.colorScheme.secondary,
+            ) {
+              Icon(Icons.Filled.Add, "")
+            }
           }
         },
       ) { innerPadding ->
@@ -355,6 +372,13 @@ fun HomeScreen(
           contentAlignment = Alignment.TopCenter,
           modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer),
         ) {
+          NeuralNetworkBackground(
+            modifier = Modifier.fillMaxSize(),
+            primaryColor = MaterialTheme.colorScheme.primary,
+            secondaryColor = MaterialTheme.colorScheme.tertiary,
+            alpha = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) 0.12f else 0.08f
+          )
+          
           // Inner box to hold content.
           Box(
             contentAlignment = Alignment.TopCenter,
@@ -681,45 +705,54 @@ private fun CategoryTabHeader(
   ) {
     item(key = "spacer_start") { Spacer(modifier = Modifier.width(8.dp)) }
     itemsIndexed(items = sortedCategories) { index, category ->
-      Row(
-        modifier =
-          Modifier.height(40.dp)
-            .clip(CircleShape)
-            .background(
-              color =
-                if (selectedIndex == index) MaterialTheme.customColors.tabHeaderBgColor
-                else Color.Transparent
-            )
-            .clickable {
-              onCategorySelected(index)
+      AnimatedClickEffect(
+        onClick = {
+          onCategorySelected(index)
 
-              // Scroll to clicked item when the item is not fully inside view.
-              scope.launch {
-                val visibleItems = listState.layoutInfo.visibleItemsInfo
-                val targetItem =
-                  visibleItems.find {
-                    // +1 because the first item is the item keyed at spacer_start.
-                    it.index == index + 1
-                  }
-                if (
-                  targetItem == null ||
-                    targetItem.offset < 0 ||
-                    targetItem.offset + targetItem.size > listState.layoutInfo.viewportSize.width
-                ) {
-                  listState.animateScrollToItem(index = index)
-                }
+          // Scroll to clicked item when the item is not fully inside view.
+          scope.launch {
+            val visibleItems = listState.layoutInfo.visibleItemsInfo
+            val targetItem =
+              visibleItems.find {
+                // +1 because the first item is the item keyed at spacer_start.
+                it.index == index + 1
               }
-            },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
+            if (
+              targetItem == null ||
+                targetItem.offset < 0 ||
+                targetItem.offset + targetItem.size > listState.layoutInfo.viewportSize.width
+            ) {
+              listState.animateScrollToItem(index = index)
+            }
+          }
+        },
+        modifier = Modifier
+          .emissiveGlow(
+            color = MaterialTheme.customColors.tabHeaderBgColor,
+            glowRadius = 12f,
+            enabled = selectedIndex == index
+          )
       ) {
-        Text(
-          getCategoryLabel(context = context, category = category),
-          modifier = Modifier.padding(horizontal = 16.dp),
-          style = MaterialTheme.typography.labelLarge,
-          color =
-            if (selectedIndex == index) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Row(
+          modifier =
+            Modifier.height(40.dp)
+              .clip(CircleShape)
+              .background(
+                color =
+                  if (selectedIndex == index) MaterialTheme.customColors.tabHeaderBgColor
+                  else Color.Transparent
+              ),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.Center,
+        ) {
+          Text(
+            getCategoryLabel(context = context, category = category),
+            modifier = Modifier.padding(horizontal = 16.dp),
+            style = MaterialTheme.typography.labelLarge,
+            color =
+              if (selectedIndex == index) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
       }
     }
     item(key = "spacer_end") { Spacer(modifier = Modifier.width(8.dp)) }
@@ -821,9 +854,19 @@ private fun TaskCard(task: Task, index: Int, onClick: () -> Unit, modifier: Modi
 
   Card(
     modifier =
-      modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onClick).graphicsLayer {
-        alpha = progress
-      },
+      modifier
+        .clip(RoundedCornerShape(24.dp))
+        .depth3DTransform(enabled = true, maxRotation = 8f, elevation = 12f)
+        .neuralRipple(enabled = true, rippleColor = MaterialTheme.colorScheme.primary)
+        .shimmeringBorder(
+          enabled = task.models.isNotEmpty(),
+          color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+          borderWidth = 1.5f
+        )
+        .clickable(onClick = onClick)
+        .graphicsLayer {
+          alpha = progress
+        },
     colors = CardDefaults.cardColors(containerColor = MaterialTheme.customColors.taskCardBgColor),
   ) {
     Row(

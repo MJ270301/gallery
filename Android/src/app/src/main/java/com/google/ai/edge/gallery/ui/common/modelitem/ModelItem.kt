@@ -61,6 +61,8 @@ import androidx.compose.ui.unit.dp
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.Task
 import com.google.ai.edge.gallery.ui.common.MarkdownText
+import com.google.ai.edge.gallery.ui.common.depth3DTransform
+import com.google.ai.edge.gallery.ui.common.shimmeringBorder
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
 import com.google.ai.edge.gallery.ui.theme.customColors
 
@@ -96,6 +98,12 @@ fun ModelItem(
     modifier
       .fillMaxWidth()
       .clip(RoundedCornerShape(size = 12.dp))
+      .depth3DTransform(enabled = true, maxRotation = 6f, elevation = 8f)
+      .shimmeringBorder(
+        enabled = isBestOverall,
+        color = MaterialTheme.colorScheme.primary,
+        borderWidth = 2f
+      )
       .background(color = MaterialTheme.customColors.taskCardBgColor)
   boxModifier =
     if (canExpand) {

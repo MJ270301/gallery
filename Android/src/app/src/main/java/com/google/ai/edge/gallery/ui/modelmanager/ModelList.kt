@@ -57,6 +57,7 @@ import com.google.ai.edge.gallery.R
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.Task
 import com.google.ai.edge.gallery.ui.common.ClickableLink
+import com.google.ai.edge.gallery.ui.common.NeuralNetworkBackground
 import com.google.ai.edge.gallery.ui.common.RevealingText
 import com.google.ai.edge.gallery.ui.common.TaskIcon
 import com.google.ai.edge.gallery.ui.common.getTaskBgColor
@@ -142,6 +143,14 @@ fun ModelList(
     contentAlignment = Alignment.BottomEnd,
     modifier = Modifier.background(color = getTaskBgColor(task = task)),
   ) {
+    NeuralNetworkBackground(
+      modifier = Modifier.fillMaxWidth(),
+      primaryColor = MaterialTheme.colorScheme.primary,
+      secondaryColor = MaterialTheme.colorScheme.tertiary,
+      alpha = 0.1f,
+      nodeCount = 30
+    )
+    
     LazyColumn(
       modifier = modifier.padding(top = 32.dp).padding(horizontal = 16.dp),
       contentPadding = contentPadding,

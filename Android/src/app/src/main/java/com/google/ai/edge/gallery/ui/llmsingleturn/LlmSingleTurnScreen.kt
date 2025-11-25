@@ -56,6 +56,7 @@ import com.google.ai.edge.gallery.data.ModelDownloadStatusType
 import com.google.ai.edge.gallery.firebaseAnalytics
 import com.google.ai.edge.gallery.ui.common.ErrorDialog
 import com.google.ai.edge.gallery.ui.common.ModelPageAppBar
+import com.google.ai.edge.gallery.ui.common.NeuralNetworkBackground
 import com.google.ai.edge.gallery.ui.common.chat.ModelDownloadStatusInfoPanel
 import com.google.ai.edge.gallery.ui.modelmanager.ModelInitializationStatusType
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
@@ -156,6 +157,13 @@ fun LlmSingleTurnScreen(
           end = innerPadding.calculateStartPadding(LocalLayoutDirection.current),
         )
     ) {
+      NeuralNetworkBackground(
+        modifier = Modifier.fillMaxSize(),
+        primaryColor = MaterialTheme.colorScheme.primary,
+        secondaryColor = MaterialTheme.colorScheme.tertiary,
+        alpha = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) 0.08f else 0.05f,
+        nodeCount = 25
+      )
       val modelDownloaded = curDownloadStatus?.status == ModelDownloadStatusType.SUCCEEDED
       AnimatedVisibility(
         visible = !modelDownloaded,

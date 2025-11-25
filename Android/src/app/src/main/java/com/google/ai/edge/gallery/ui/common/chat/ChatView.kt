@@ -63,6 +63,7 @@ import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.ModelDownloadStatusType
 import com.google.ai.edge.gallery.data.Task
 import com.google.ai.edge.gallery.ui.common.ModelPageAppBar
+import com.google.ai.edge.gallery.ui.common.NeuralNetworkBackground
 import com.google.ai.edge.gallery.ui.modelmanager.ModelInitializationStatusType
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
 import kotlinx.coroutines.Dispatchers
@@ -172,6 +173,14 @@ fun ChatView(
     },
   ) { innerPadding ->
     Box {
+      NeuralNetworkBackground(
+        modifier = Modifier.fillMaxSize(),
+        primaryColor = MaterialTheme.colorScheme.primary,
+        secondaryColor = MaterialTheme.colorScheme.tertiary,
+        alpha = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) 0.08f else 0.05f,
+        nodeCount = 25
+      )
+      
       // val curSelectedModel = task.models[pageIndex]
       val curModelDownloadStatus = modelManagerUiState.modelDownloadStatus[selectedModel.name]
 
@@ -180,7 +189,7 @@ fun ChatView(
           Modifier.padding(innerPadding)
             .consumeWindowInsets(innerPadding)
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
       ) {
         AnimatedContent(
           targetState = curModelDownloadStatus?.status == ModelDownloadStatusType.SUCCEEDED

@@ -123,6 +123,9 @@ import com.google.ai.edge.gallery.common.rotateBitmap
 import com.google.ai.edge.gallery.data.MAX_AUDIO_CLIP_COUNT
 import com.google.ai.edge.gallery.data.MAX_IMAGE_COUNT
 import com.google.ai.edge.gallery.data.SAMPLE_RATE
+import com.google.ai.edge.gallery.ui.common.AnimatedClickEffect
+import com.google.ai.edge.gallery.ui.common.emissiveGlow
+import com.google.ai.edge.gallery.ui.common.organicPulse
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
 import com.google.ai.edge.gallery.ui.theme.bodyLargeNarrow
 import java.util.concurrent.Executors
@@ -531,8 +534,7 @@ fun MessageInputText(
         }
         // Send button. Only shown when text is not empty.
         else if (curMessage.isNotEmpty()) {
-          IconButton(
-            enabled = !inProgress && !isResettingSession,
+          AnimatedClickEffect(
             onClick = {
               onSendMessage(
                 createMessagesToSend(
@@ -544,17 +546,39 @@ fun MessageInputText(
               pickedImages = listOf()
               pickedAudioClips = listOf()
             },
-            colors =
-              IconButtonDefaults.iconButtonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer
-              ),
+            modifier = Modifier
+              .organicPulse(enabled = true, minScale = 0.95f, maxScale = 1.05f, durationMillis = 1500)
+              .emissiveGlow(
+                color = MaterialTheme.colorScheme.primary,
+                glowRadius = 12f,
+                enabled = true
+              )
           ) {
-            Icon(
-              Icons.AutoMirrored.Rounded.Send,
-              contentDescription = "Ask image send button",
-              modifier = Modifier.offset(x = 2.dp),
-              tint = MaterialTheme.colorScheme.onSurface,
-            )
+            IconButton(
+              enabled = !inProgress && !isResettingSession,
+              onClick = {
+                onSendMessage(
+                  createMessagesToSend(
+                    pickedImages = pickedImages,
+                    audioClips = pickedAudioClips,
+                    text = curMessage.trim(),
+                  )
+                )
+                pickedImages = listOf()
+                pickedAudioClips = listOf()
+              },
+              colors =
+                IconButtonDefaults.iconButtonColors(
+                  containerColor = MaterialTheme.colorScheme.secondaryContainer
+                ),
+            ) {
+              Icon(
+                Icons.AutoMirrored.Rounded.Send,
+                contentDescription = "Ask image send button",
+                modifier = Modifier.offset(x = 2.dp),
+                tint = MaterialTheme.colorScheme.onSurface,
+              )
+            }
           }
         }
         Spacer(modifier = Modifier.width(4.dp))
