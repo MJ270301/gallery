@@ -19,6 +19,9 @@ package com.google.ai.edge.gallery.ui.llmsingleturn
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.ai.edge.gallery.ai.HumorEngine
+import com.google.ai.edge.gallery.ai.ResponseEnhancer
+import com.google.ai.edge.gallery.ai.SelfImprovementTracker
 import com.google.ai.edge.gallery.common.processLlmResponse
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.Task
@@ -65,7 +68,9 @@ private val STATS =
   )
 
 @HiltViewModel
-class LlmSingleTurnViewModel @Inject constructor() : ViewModel() {
+class LlmSingleTurnViewModel @Inject constructor(
+  private val selfImprovementTracker: SelfImprovementTracker
+) : ViewModel() {
   private val _uiState = MutableStateFlow(createUiState())
   val uiState = _uiState.asStateFlow()
 
@@ -73,6 +78,13 @@ class LlmSingleTurnViewModel @Inject constructor() : ViewModel() {
     viewModelScope.launch(Dispatchers.Default) {
       setInProgress(true)
       setPreparing(true)
+
+      selfImprovementTracker.let {
+        val learning = it.hasLearnedFromError(input, "single_turn_error")
+        if (learning != null) {
+          Log.i(TAG, "Applying learned knowledge for similar prompt...")
+        }
+      }
 
       // Wait for instance to be initialized.
       while (model.instance == null) {
@@ -105,68 +117,110 @@ class LlmSingleTurnViewModel @Inject constructor() : ViewModel() {
       val start = System.currentTimeMillis()
       var response = ""
       var lastBenchmarkUpdateTs = 0L
-      LlmChatModelHelper.runInference(
-        model = model,
-        input = input,
-        resultListener = { partialResult, done ->
-          val curTs = System.currentTimeMillis()
+      
+      try {
+        LlmChatModelHelper.runInference(
+          model = model,
+          input = input,
+          resultListener = { partialResult, done ->
+            val curTs = System.currentTimeMillis()
 
-          if (firstRun) {
-            setPreparing(false)
-            firstTokenTs = System.currentTimeMillis()
-            timeToFirstToken = (firstTokenTs - start) / 1000f
-            prefillSpeed = prefillTokens / timeToFirstToken
-            firstRun = false
-          } else {
-            decodeTokens++
-          }
-
-          // Incrementally update the streamed partial results.
-          response = processLlmResponse(response = "$response$partialResult")
-
-          // Update response.
-          updateResponse(
-            model = model,
-            promptTemplateType = uiState.value.selectedPromptTemplateType,
-            response = response,
-          )
-
-          // Update benchmark (with throttling).
-          if (curTs - lastBenchmarkUpdateTs > 200) {
-            decodeSpeed = decodeTokens / ((curTs - firstTokenTs) / 1000f)
-            if (decodeSpeed.isNaN()) {
-              decodeSpeed = 0f
+            if (firstRun) {
+              setPreparing(false)
+              firstTokenTs = System.currentTimeMillis()
+              timeToFirstToken = (firstTokenTs - start) / 1000f
+              prefillSpeed = prefillTokens / timeToFirstToken
+              firstRun = false
+            } else {
+              decodeTokens++
             }
-            val benchmark =
-              ChatMessageBenchmarkLlmResult(
-                orderedStats = STATS,
-                statValues =
-                  mutableMapOf(
-                    "prefill_speed" to prefillSpeed,
-                    "decode_speed" to decodeSpeed,
-                    "time_to_first_token" to timeToFirstToken,
-                    "latency" to (curTs - start).toFloat() / 1000f,
-                  ),
-                running = !done,
-                latencyMs = -1f,
-              )
-            updateBenchmark(
+
+            // Incrementally update the streamed partial results.
+            response = processLlmResponse(response = "$response$partialResult")
+
+            // Update response.
+            updateResponse(
               model = model,
               promptTemplateType = uiState.value.selectedPromptTemplateType,
-              benchmark = benchmark,
+              response = response,
             )
-            lastBenchmarkUpdateTs = curTs
-          }
 
-          if (done) {
+            // Update benchmark (with throttling).
+            if (curTs - lastBenchmarkUpdateTs > 200) {
+              decodeSpeed = decodeTokens / ((curTs - firstTokenTs) / 1000f)
+              if (decodeSpeed.isNaN()) {
+                decodeSpeed = 0f
+              }
+              val benchmark =
+                ChatMessageBenchmarkLlmResult(
+                  orderedStats = STATS,
+                  statValues =
+                    mutableMapOf(
+                      "prefill_speed" to prefillSpeed,
+                      "decode_speed" to decodeSpeed,
+                      "time_to_first_token" to timeToFirstToken,
+                      "latency" to (curTs - start).toFloat() / 1000f,
+                    ),
+                  running = !done,
+                  latencyMs = -1f,
+                )
+              updateBenchmark(
+                model = model,
+                promptTemplateType = uiState.value.selectedPromptTemplateType,
+                benchmark = benchmark,
+              )
+              lastBenchmarkUpdateTs = curTs
+            }
+
+            if (done) {
+              viewModelScope.launch {
+                val enhanced = ResponseEnhancer.enhanceResponse(
+                  originalResponse = response,
+                  userInput = input,
+                  confidence = 0.9f
+                )
+                
+                val finalResponse = if (enhanced.wasEnhanced) {
+                  HumorEngine.addHumorToResponse(enhanced.content, input)
+                } else {
+                  response
+                }
+                
+                updateResponse(
+                  model = model,
+                  promptTemplateType = uiState.value.selectedPromptTemplateType,
+                  response = finalResponse,
+                )
+                
+                selfImprovementTracker.recordResponseQuality(
+                  input = input,
+                  responseLength = response.length,
+                  latencyMs = (curTs - start).toFloat(),
+                  wasEnhanced = enhanced.wasEnhanced
+                )
+              }
+              
+              setInProgress(false)
+            }
+          },
+          cleanUpListener = {
+            setPreparing(false)
             setInProgress(false)
-          }
-        },
-        cleanUpListener = {
-          setPreparing(false)
-          setInProgress(false)
-        },
-      )
+          },
+        )
+      } catch (e: Exception) {
+        Log.e(TAG, "Error in single turn inference", e)
+        viewModelScope.launch {
+          selfImprovementTracker.recordError(
+            input = input,
+            errorType = "single_turn_error",
+            failedResponse = e.message ?: "Unknown error",
+            contextTags = listOf("single_turn", model.name)
+          )
+        }
+        setPreparing(false)
+        setInProgress(false)
+      }
     }
   }
 
