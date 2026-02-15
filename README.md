@@ -53,6 +53,10 @@ For users without Google Play access, install the apk from the [**latest release
 
 Check out the [development notes](DEVELOPMENT.md) for instructions about how to build the app locally.
 
+## 🛡️ Operations & Admin
+
+The requested admin account, subordinate agents, and continuous site scanner runbook now live in [docs/admin_agent_setup.md](docs/admin_agent_setup.md). It documents the credential pair, tooling coverage, reporting channels, and how to execute `tools/site_scanner.py` for ongoing monitoring.
+
 ## 🤝 Feedback
 
 This is an **experimental Beta release**, and your input is crucial!
